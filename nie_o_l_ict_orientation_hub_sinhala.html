@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIE O/L ICT Orientation Hub — 10 හා 11 ශ්‍රේණි තොරතුරු හා සන්නිවේදන තාක්ෂණය</title>
+
+  <!-- Google Fonts: Noto Sans Sinhala & JetBrains Mono for code/binary/hex -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              indigo: '#4338CA',
+              violet: '#7C3AED',
+              teal: '#0D9488',
+              amber: '#D97706',
+              rose: '#E11D48',
+              sky: '#0284C7',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            card: '0 4px 18px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Sinhala typography & smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle Sri Lankan geometric & tech pattern background */
+    .hub-bg {
+      background-image:
+        radial-gradient(at 10% 10%, rgba(67, 56, 202, 0.08) 0px, transparent 45%),
+        radial-gradient(at 90% 15%, rgba(13, 148, 136, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 95%, rgba(217, 119, 6, 0.06) 0px, transparent 50%);
+    }
+
+    /* Animated data pulses along SVG paths */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+
+    .flow-line {
+      stroke-dasharray: 7 5;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    .flow-line-paused {
+      stroke-dasharray: 7 5;
+      animation: dashFlow 1.2s linear infinite;
+      animation-play-state: paused;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Smooth accordion / drawer transition */
+    .details-panel {
+      transition: all 0.25s ease;
+    }
+
+    /* Hide scrollbars on horizontal nav pills on narrow screens while keeping swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="hub-bg min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY NAVIGATION BAR                                             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 gap-2">
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between">
+          <button
+            type="button"
+            onclick="switchTab('why-ict')"
+            class="flex items-center gap-3 text-left group focus:outline-none"
+          >
+            <!-- Custom SVG Brand Emblem -->
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M8 20h8M12 16v4" />
+                <circle cx="9" cy="10" r="1.2" fill="currentColor" />
+                <path d="M13 8.5l2 1.5-2 1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">
+                  NIE O/L ICT Orientation Hub
+                </span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                  10 &amp; 11 ශ්‍රේණි
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+                ජාතික අධ්‍යාපන ආයතනය (NIE) — ගුරු මාර්ගෝපදේශ ඇසුරිනි
+              </p>
+            </div>
+          </button>
+
+          <!-- Mobile Quick Badge -->
+          <div class="flex md:hidden items-center gap-1.5 text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">
+            <span>ප්‍රශ්නාවලිය</span>
+            <span id="mobileQuizBadge" class="font-mono font-bold">0/8</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="ප්‍රධාන මෙනුව" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <button
+            type="button"
+            data-tab="why-ict"
+            onclick="switchTab('why-ict')"
+            class="nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border"
+          >
+            ඇයි ICT?
+          </button>
+          <button
+            type="button"
+            data-tab="grade-10"
+            onclick="switchTab('grade-10')"
+            class="nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border"
+          >
+            10 ශ්‍රේණිය (Units 1–9)
+          </button>
+          <button
+            type="button"
+            data-tab="grade-11"
+            onclick="switchTab('grade-11')"
+            class="nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border"
+          >
+            11 ශ්‍රේණිය (Units 10–15)
+          </button>
+          <button
+            type="button"
+            data-tab="labs"
+            onclick="switchTab('labs')"
+            class="nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border"
+          >
+            සජීවී අත්හදා බැලීම්
+          </button>
+          <button
+            type="button"
+            data-tab="quiz"
+            onclick="switchTab('quiz')"
+            class="nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border flex items-center gap-1.5"
+          >
+            <span>කෙටි ප්‍රශ්නාවලිය</span>
+            <span id="navQuizScore" class="px-1.5 py-0.2 rounded-md text-[11px] font-mono bg-white/80 text-indigo-800 border border-indigo-200/60">
+              0/8
+            </span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 1: ඇයි ICT? (WHY CHOOSE ICT?)                               -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-why-ict" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-indigo-800 to-teal-800 text-white p-6 sm:p-10 shadow-xl">
+        <!-- Decorative SVG Grid/Circuit Accents -->
+        <svg class="absolute right-0 top-0 w-72 h-72 opacity-15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <circle cx="150" cy="50" r="80" stroke="white" stroke-width="1.5" stroke-dasharray="6 6" />
+          <circle cx="150" cy="50" r="45" stroke="#5EEAD4" stroke-width="2" />
+          <path d="M20 180 L90 110 L170 110" stroke="#FCD34D" stroke-width="2" />
+          <circle cx="90" cy="110" r="5" fill="#FCD34D" />
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-200">
+              <span>✨ අ.පො.ස. (සා.පෙළ) තොරතුරු හා සන්නිවේදන තාක්ෂණය</span>
+              <span class="text-white/60">•</span>
+              <span class="text-teal-200">පූර්ව සුදුසුකම් අවශ්‍ය නැත!</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight">
+              අනාගත ලෝකය ජය ගන්න — <span class="text-teal-300">ICT</span> සමඟ තාර්කිකව හිතන්න!
+            </h1>
+
+            <p class="text-sm sm:text-base text-indigo-100 leading-relaxed max-w-2xl">
+              10 සහ 11 ශ්‍රේණිවල තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT) යනු හුදෙක් පරිගණකයක් භාවිත කිරීම පමණක් නොවේ. එය ගැටලු විසඳීමේ තාර්කික හැකියාව, නිර්මාණශීලීත්වය, ව්‍යවසායකත්ව කුසලතා සහ නූතන ලෝකයේ රැකියා හා උසස් අධ්‍යාපන දොරටු විවර කරන ප්‍රායෝගික විෂයකි.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button
+                type="button"
+                onclick="switchTab('grade-10')"
+                class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition cursor-pointer"
+              >
+                10 ශ්‍රේණියේ නිපුණතා (1–9) බලන්න →
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('labs')"
+                class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-bold text-sm border border-white/25 transition cursor-pointer"
+              >
+                සජීවී අත්හදා බැලීම් කරන්න
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual Card: Progression Roadmap -->
+          <div class="lg:col-span-5 bg-slate-950/45 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-300">විෂය ගමන් මඟ (10 → 11 ශ්‍රේණි)</span>
+              <span class="text-xs font-mono text-indigo-200">Units 01 – 15</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-indigo-500/20 border border-indigo-400/30">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-white">10 ශ්‍රේණිය: මූලික පදනම හා මෙවලම්</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/40 text-indigo-100">නිපුණතා 1–9</span>
+                </div>
+                <p class="text-xs text-indigo-100/90 mt-1">
+                  පරිගණක පද්ධති, දෘඪාංග/ජාල, දත්ත නිරූපණය, තාර්කික ද්වාර, මෙහෙයුම් පද්ධති, වදන් සැකසුම්, පැතුරුම්පත්, සමර්පණ සහ දත්ත සමුදා.
+                </p>
+              </div>
+
+              <div class="flex justify-center">
+                <svg class="w-6 h-6 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M12 5v14M19 12l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-teal-500/20 border border-teal-400/30">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-white">11 ශ්‍රේණිය: තර්කනය, පද්ධති හා වෙබ්</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-teal-500/40 text-teal-100">නිපුණතා 10–15</span>
+                </div>
+                <p class="text-xs text-teal-50/90 mt-1">
+                  ගැටලු විසඳීමේ ක්‍රමලේඛ (ගලන සටහන්/ව්‍යාජ කේත), පද්ධති සංවර්ධනය, අන්තර්ජාලය, බහුමාධ්‍ය, වෙබ් නිර්මාණය සහ ICT වාසි/ආරක්ෂාව.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Benefits Grid (Grounded in NIE Grade 10 & 11 Teacher's Guides) -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">NIE ගුරු මාර්ගෝපදේශ වටිනාකම්</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">ඔබ ICT විෂය තෝරා ගත යුත්තේ ඇයි?</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">රැකියා ලෝකය, ව්‍යවසායකත්වය සහ අධ්‍යාපන අවස්ථා සඳහා සවිමත් පදනමක්</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-lg mb-3.5">⚡</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">ඵලදායීතාව හා කාර්යක්ෂමතාව</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              රැකියා ලෝකයේ සහ එදිනෙදා කටයුතුවල ඵලදායීතාව සහ කාර්යක්ෂමතාව ඉහළ නංවා ගැනීමට ICT කුසලතා සෘජුවම උපකාරී වේ.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-extrabold text-lg mb-3.5">🚀</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">ව්‍යවසායකත්ව හා වෙනස්වන ලෝකය</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ICT කුසලතා සහ ව්‍යවසායකත්ව කුසලතා වර්ධනය කරමින් වෙනස්වන ගෝලීය සහ ජීවන අවශ්‍යතාවලට ඔබව සූදානම් කරයි.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg mb-3.5">🎓</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">අඛණ්ඩ අධ්‍යාපන හා රැකියා මාර්ග</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              අඛණ්ඩ අධ්‍යාපන සහ රැකියා මාර්ග විවෘත කරයි. සා.පෙළ මට්ටමේදී මෙම විෂය හැදෑරීමට කිසිදු පූර්ව සුදුසුකමක් අවශ්‍ය නොවේ.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg mb-3.5">🧩</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">ගැටලු විසඳීම හා මූලික සාක්ෂරතාව</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              මූලික පරිගණක සාක්ෂරතාව සහ ගැටලු විසඳීමේ කුසලතා ගොඩනඟමින් උසස් අධ්‍යාපනයට සහ වෘත්තීය ජීවිතයට ශක්තිමත් අඩිතාලමක් සපයයි.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How We Learn: Activity-Based Shift & Grade 11 Logical Programming Shift -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">ඉගෙනුම් ප්‍රවේශය</span>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">ගුරු කේන්ද්‍රීය සිට ශිෂ්‍ය කේන්ද්‍රීය ක්‍රියාකාරකම් වෙත</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            NIE විෂයමාලා මඟ පෙන්වීමට අනුව ඉගෙනීම <strong>ගුරු කේන්ද්‍රීය (teacher-centered)</strong> ස්වභාවයෙන් ඔබ්බට ගොස් <strong>ශිෂ්‍ය කේන්ද්‍රීය සහ ක්‍රියාකාරකම් පාදක (student-centered / activity-based)</strong> ඉගෙනීමක් බවට පත්වේ. විද්‍යාගාර ප්‍රායෝගික ක්‍රියාකාරකම්, සාකච්ඡා සහ සැබෑ ගැටලු විසඳීම් හරහා ඔබ ක්‍රියාකාරීව ඉගෙන ගනී.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-teal-50 text-teal-700 border border-teal-200">11 ශ්‍රේණි විශේෂත්වය</span>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">තාර්කික චින්තනය — මෘදුකාංග මත යැපීමෙන් ඔබ්බට</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            11 ශ්‍රේණියේ ක්‍රමලේඛ නිර්මාණයේදී විශේෂිත ක්‍රමලේඛන මෘදුකාංගයක් මත පමණක් යැපෙනවාට වඩා <strong>ගලන සටහන් (Flowcharts)</strong> සහ <strong>ව්‍යාජ කේත (Pseudo code)</strong> හරහා <strong>තාර්කික චින්තනය (logical thinking)</strong> වර්ධනය කිරීමට ප්‍රමුඛතාව ලැබේ. එමඟින් ඕනෑම භාෂාවකින්/මෘදුකාංගයකින් ගැටලු විසඳීමේ හැකියාව ලැබේ.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Preview: National & Course Aims Explorer -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">ජාතික හා පාඨමාලා අරමුණු — ඉක්මන් දැක්ම</h3>
+            <p class="text-xs sm:text-sm text-slate-500">10 හා 11 ශ්‍රේණි ගුරු මාර්ගෝපදේශවල හරය සරලව</p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              id="aimBtnNational"
+              onclick="toggleAimMode('national')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+            >
+              ජාතික අරමුණු සබැඳිය
+            </button>
+            <button
+              type="button"
+              id="aimBtnCourse"
+              onclick="toggleAimMode('course')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+            >
+              පාඨමාලා අරමුණු
+            </button>
+          </div>
+        </div>
+        <div id="aimContentBox" class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 2: 10 ශ්‍රේණිය (GRADE 10 COMPETENCIES 1 - 9)              -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-grade-10" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 mb-2">
+              <span>10 ශ්‍රේණිය</span>
+              <span>•</span>
+              <span>නිපුණතා 1 සිට 9 දක්වා</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">10 ශ්‍රේණි විෂය නිර්දේශය — සම්පූර්ණ විමසුම</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+              පරිගණකයේ මූලික සංකල්ප, දෘඪාංග සහ ජාල, දත්ත නිරූපණය, තාර්කික ද්වාර, මෙහෙයුම් පද්ධති සහ කාර්යාලීය මෘදුකාංග/දත්ත සමුදා පිළිබඳ මූලික ප්‍රායෝගික දැනුම මෙහිදී ගොඩනැඟේ. ඕනෑම නිපුණතා කාඩ්පතක් මත ක්ලික් කර සවිස්තරාත්මක කරුණු හා රූප සටහන් බලන්න.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="expandAllUnits(10, true)"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer"
+            >
+              සියල්ල විවෘත කරන්න
+            </button>
+            <button
+              type="button"
+              onclick="expandAllUnits(10, false)"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer"
+            >
+              සියල්ල හකුළන්න
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade 10 Cards Container -->
+      <div id="grade10Grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Rendered dynamically via JS from grounded NIE Grade 10 Teacher's Guide data -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 3: 11 ශ්‍රේණිය (GRADE 11 COMPETENCIES 10 - 15)             -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-grade-11" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-800 mb-2">
+              <span>11 ශ්‍රේණිය</span>
+              <span>•</span>
+              <span>නිපුණතා 10 සිට 15 දක්වා</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">11 ශ්‍රේණි විෂය නිර්දේශය — සම්පූර්ණ විමසුම</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+              ගැටලු විසඳීමේ ක්‍රමලේඛ (ගලන සටහන්/ව්‍යාජ කේත), තොරතුරු පද්ධති සංවර්ධනය, අන්තර්ජාලය, බහුමාධ්‍ය, සරල වෙබ් අඩවි නිර්මාණය සහ ICT වාසි/ආරක්ෂාව/සමාජයීය කරුණු මෙහි ඇතුළත් වේ.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="expandAllUnits(11, true)"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 cursor-pointer"
+            >
+              සියල්ල විවෘත කරන්න
+            </button>
+            <button
+              type="button"
+              onclick="expandAllUnits(11, false)"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer"
+            >
+              සියල්ල හකුළන්න
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade 11 Cards Container -->
+      <div id="grade11Grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Rendered dynamically via JS from grounded NIE Grade 11 Teacher's Guide data -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 4: සජීවී අත්හදා බැලීම් (INTERACTIVE ANIMATIONS & MINI-LABS) -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-labs" class="tab-section hidden space-y-8">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-400/20 text-teal-300 border border-teal-400/30">
+            ප්‍රායෝගික අත්හදා බැලීම් මධ්‍යස්ථානය
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">සජීවී අත්හදා බැලීම් (Interactive Mini-Labs)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            10 සහ 11 ශ්‍රේණි විෂය නිර්දේශවල ප්‍රධාන සංකල්ප පහක් සජීවීව අත්හදා බලන්න. අගයන් වෙනස් කරමින්, ද්වාර මාරු කරමින් සහ පියවරෙන් පියවර ක්‍රියාත්මක වන ආකාරය නිරීක්ෂණය කරන්න.
+          </p>
+        </div>
+
+        <!-- Lab Quick Jump Pills -->
+        <div class="flex flex-wrap gap-2 mt-5">
+          <a href="#lab-ipo" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">1. දත්ත → තොරතුරු (IPO)</a>
+          <a href="#lab-number" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">2. සංඛ්‍යා පද්ධති &amp; ආචයන පරිමාණය</a>
+          <a href="#lab-gates" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">3. තාර්කික ද්වාර (Logic Gates)</a>
+          <a href="#lab-algo" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">4. ගලන සටහන් / ඇල්ගොරිතම ධාවකය</a>
+          <a href="#lab-web" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">5. සේවාදායක-සේවාලාභී &amp; වෙබ් ඉල්ලීම</a>
+        </div>
+      </div>
+
+      <!-- LAB 1: IPO & Data-to-Information Pipeline Animation -->
+      <div id="lab-ipo" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-600 uppercase">අත්හදා බැලීම 01 • 10 ශ්‍රේණිය (Unit 1)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">IPO සහ දත්ත → තොරතුරු පරිවර්තන සජීවිකරණය</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onclick="setIpoScenario('marks')"
+              id="ipoBtnMarks"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+            >
+              ශිෂ්‍ය ලකුණු (Marks)
+            </button>
+            <button
+              type="button"
+              onclick="setIpoScenario('weather')"
+              id="ipoBtnWeather"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+            >
+              උෂ්ණත්ව දත්ත (Weather)
+            </button>
+            <button
+              type="button"
+              onclick="toggleIpoAnimation()"
+              id="ipoToggleBtn"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 cursor-pointer"
+            >
+              ⏸ විරාමය
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          අමු <strong>දත්ත (Data)</strong> යතුරුපුවරුව/සංවේදක මඟින් <strong>ආදානය (Input)</strong> කර, <strong>සැකසීම (Processing)</strong> මඟින් අර්ථවත් <strong>තොරතුරු (Information)</strong> බවට පත්වී <strong>ප්‍රතිදානය (Output)</strong> වන ආකාරය බලන්න.
+        </p>
+
+        <!-- Animated SVG IPO Pipeline -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 sm:p-5 overflow-x-auto">
+          <svg id="ipoSvg" viewBox="0 0 860 210" class="w-full min-w-[640px] h-auto">
+            <!-- Connecting Flow Lines -->
+            <line id="ipoLine1" x1="210" y1="95" x2="325" y2="95" stroke="#4F46E5" stroke-width="3.5" class="flow-line" />
+            <polygon points="325,88 338,95 325,102" fill="#4F46E5" />
+
+            <line id="ipoLine2" x1="515" y1="95" x2="635" y2="95" stroke="#0D9488" stroke-width="3.5" class="flow-line" />
+            <polygon points="635,88 648,95 635,102" fill="#0D9488" />
+
+            <!-- Stage 1: INPUT (Data) -->
+            <rect x="20" y="25" width="190" height="140" rx="16" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+            <text x="115" y="52" text-anchor="middle" fill="#3730A3" font-size="13" font-weight="800">1. ආදානය (INPUT)</text>
+            <text x="115" y="70" text-anchor="middle" fill="#4F46E5" font-size="11" font-weight="600">අමු දත්ත (Raw Data)</text>
+            <rect x="34" y="84" width="162" height="64" rx="10" fill="#FFFFFF" stroke="#C7D2FE" />
+            <text id="ipoDataText" x="115" y="112" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700" class="font-mono">78, 84, 62, 91</text>
+            <text id="ipoDataSub" x="115" y="133" text-anchor="middle" fill="#64748B" font-size="10">විෂය ලකුණු 4ක්</text>
+
+            <!-- Stage 2: PROCESSING -->
+            <rect x="340" y="25" width="175" height="140" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="427" y="52" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="800">2. සැකසීම (PROCESS)</text>
+            <text x="427" y="70" text-anchor="middle" fill="#0D9488" font-size="11" font-weight="600">CPU / ALU / තර්කනය</text>
+            <rect x="354" y="84" width="147" height="64" rx="10" fill="#FFFFFF" stroke="#99F6E4" />
+            <text id="ipoProcessText" x="427" y="112" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">මධ්‍යන්‍යය &amp; ශ්‍රේණිය</text>
+            <text id="ipoProcessSub" x="427" y="133" text-anchor="middle" fill="#64748B" font-size="10">එකතුව ÷ 4 සංසන්දනය</text>
+
+            <!-- Stage 3: OUTPUT (Information) -->
+            <rect x="650" y="25" width="190" height="140" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+            <text x="745" y="52" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800">3. ප්‍රතිදානය (OUTPUT)</text>
+            <text x="745" y="70" text-anchor="middle" fill="#D97706" font-size="11" font-weight="600">තොරතුරු (Information)</text>
+            <rect x="664" y="84" width="162" height="64" rx="10" fill="#FFFFFF" stroke="#FDE68A" />
+            <text id="ipoInfoText" x="745" y="112" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="800">සාමාන්‍යය: 78.75 (A)</text>
+            <text id="ipoInfoSub" x="745" y="133" text-anchor="middle" fill="#334155" font-size="10">විශිෂ්ට සාමාර්ථයකි</text>
+
+            <!-- Bottom Status Bar -->
+            <text x="430" y="192" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600">
+              පද්ධති සංරචක: දෘඪාංග • මෘදුකාංග • දත්ත/තොරතුරු • මිනිස් සම්පත් • ක්‍රියා පටිපාටි
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- LAB 2: Number System Converter + Storage Scale Visualizer -->
+      <div id="lab-number" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-extrabold text-indigo-600 uppercase">අත්හදා බැලීම 02 • 10 ශ්‍රේණිය (Unit 3)</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">සංඛ්‍යා පද්ධති පරිවර්තකය (Decimal / Binary / Octal / Hex) හා ආචයන පරිමාණය</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Interactive Number Converter -->
+          <div class="lg:col-span-7 space-y-4 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label for="decInput" class="text-xs sm:text-sm font-extrabold text-slate-800">
+                දශම සංඛ්‍යාවක් ඇතුළත් කරන්න (0 – 255):
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="decInput"
+                  type="number"
+                  min="0"
+                  max="255"
+                  value="65"
+                  oninput="updateNumberLab(this.value)"
+                  class="w-24 px-3 py-1.5 rounded-xl border border-indigo-300 bg-white font-mono font-bold text-indigo-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                  type="button"
+                  onclick="setPresetDec(65)"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200 cursor-pointer"
+                  title="ASCII 65 = 'A'"
+                >
+                  65 ('A')
+                </button>
+                <button
+                  type="button"
+                  onclick="setPresetDec(255)"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-100 text-teal-800 hover:bg-teal-200 cursor-pointer"
+                >
+                  255 (FF)
+                </button>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              min="0"
+              max="255"
+              id="decSlider"
+              value="65"
+              oninput="updateNumberLab(this.value)"
+              class="w-full accent-indigo-600 cursor-pointer"
+            />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+                <div class="text-[11px] font-bold text-slate-500">ද්වීමය (Binary - Base 2)</div>
+                <div id="outBinary" class="font-mono font-bold text-base sm:text-lg text-indigo-700 mt-1">01000001</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">තත්ව 1 සහ 0 (Bits)</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+                <div class="text-[11px] font-bold text-slate-500">අෂ්ටමය (Octal - Base 8)</div>
+                <div id="outOctal" class="font-mono font-bold text-base sm:text-lg text-teal-700 mt-1">101</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">ඉලක්කම් 0 – 7</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+                <div class="text-[11px] font-bold text-slate-500">ෂඩ්දශම (Hex - Base 16)</div>
+                <div id="outHex" class="font-mono font-bold text-base sm:text-lg text-amber-700 mt-1">41</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">0–9 සහ A–F (RGB වර්ණ)</div>
+              </div>
+            </div>
+
+            <!-- ASCII & RGB Color Preview -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl p-3.5 border border-slate-200">
+              <div class="text-xs text-slate-700">
+                <span class="font-bold text-slate-900">ASCII අක්ෂරය:</span>
+                <span id="outAscii" class="ml-1.5 px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-mono font-bold">'A'</span>
+                <span class="ml-2 text-slate-500">(Unicode / ASCII කේතනය)</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-bold text-slate-700">Hex RGB නියැදිය:</span>
+                <span id="rgbSwatch" class="w-6 h-6 rounded-md border border-slate-300 inline-block" style="background-color: #414141;"></span>
+                <span id="rgbHexCode" class="font-mono font-bold text-slate-800">#414141</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Storage Units Scale Visualizer -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 flex flex-col justify-between space-y-4">
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">ආචයන ඒකක පරිමාණය (Storage Hierarchy)</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Bit → Byte → KB → MB → GB → TB (ධාරිතා පිළිවෙළ)</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>Bit (0 හෝ 1)</span><span class="font-mono text-slate-500">කුඩාම ඒකකය</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-[8%] bg-slate-500 rounded-full"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>Byte (Bits 8)</span><span class="font-mono text-slate-500">අක්ෂර 1ක් පමණ</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-[18%] bg-indigo-400 rounded-full"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>Kilobyte (KB)</span><span class="font-mono text-slate-500">≈ 1,024 Bytes</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-[34%] bg-indigo-500 rounded-full"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>Megabyte (MB)</span><span class="font-mono text-slate-500">≈ 1,024 KB</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-[54%] bg-teal-500 rounded-full"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>Gigabyte (GB)</span><span class="font-mono text-slate-500">≈ 1,024 MB</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-[76%] bg-amber-500 rounded-full"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>Terabyte (TB)</span><span class="font-mono text-slate-500">≈ 1,024 GB</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-full bg-rose-600 rounded-full"></div></div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-600 bg-white p-3 rounded-xl border border-slate-200">
+              <strong>ධාරිතා ධුරාවලිය:</strong> Cache &amp; Registers (වේගවත්/කුඩා) → RAM → Hard Disk / SSD / USB / CD / Magnetic Tape (විශාල ආචයනය).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: Interactive Logic Gate Simulator (AND, OR, NOT, NAND, NOR) -->
+      <div id="lab-gates" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-600 uppercase">අත්හදා බැලීම 03 • 10 ශ්‍රේණිය (Unit 4)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">බූලියානු තාර්කික ද්වාර සජීවී පරීක්ෂකය (Logic Gate Simulator)</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="gateSelector">
+            <button type="button" data-gate="AND" onclick="selectGate('AND')" class="gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer">AND</button>
+            <button type="button" data-gate="OR" onclick="selectGate('OR')" class="gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer">OR</button>
+            <button type="button" data-gate="NOT" onclick="selectGate('NOT')" class="gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer">NOT</button>
+            <button type="button" data-gate="NAND" onclick="selectGate('NAND')" class="gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer">NAND</button>
+            <button type="button" data-gate="NOR" onclick="selectGate('NOR')" class="gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer">NOR</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Input Switches & Gate SVG -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                id="btnInputA"
+                onclick="toggleGateInput('A')"
+                class="px-4 py-2.5 rounded-xl font-mono font-bold text-sm border transition cursor-pointer"
+              >
+                ආදානය A = <span id="valA">0</span>
+              </button>
+
+              <button
+                type="button"
+                id="btnInputB"
+                onclick="toggleGateInput('B')"
+                class="px-4 py-2.5 rounded-xl font-mono font-bold text-sm border transition cursor-pointer"
+              >
+                ආදානය B = <span id="valB">0</span>
+              </button>
+
+              <div class="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-mono font-extrabold text-sm">
+                ප්‍රතිදානය Q = <span id="valQ" class="text-indigo-700">0</span>
+              </div>
+            </div>
+
+            <!-- SVG Gate Diagram -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <svg viewBox="0 0 540 190" class="w-full h-auto">
+                <!-- Input A Line -->
+                <line id="gateWireA" x1="40" y1="60" x2="185" y2="60" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+                <text x="22" y="65" fill="#0F172A" font-size="14" font-weight="800" class="font-mono">A</text>
+                <text id="gateSvgValA" x="110" y="48" text-anchor="middle" fill="#475569" font-size="13" font-weight="800" class="font-mono">0</text>
+
+                <!-- Input B Line (hidden for NOT gate) -->
+                <g id="gateWireBGroup">
+                  <line id="gateWireB" x1="40" y1="130" x2="185" y2="130" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+                  <text x="22" y="135" fill="#0F172A" font-size="14" font-weight="800" class="font-mono">B</text>
+                  <text id="gateSvgValB" x="110" y="118" text-anchor="middle" fill="#475569" font-size="13" font-weight="800" class="font-mono">0</text>
+                </g>
+
+                <!-- Gate Body Container -->
+                <g id="gateShapeGroup" transform="translate(185, 35)">
+                  <!-- Drawn dynamically based on selected gate -->
+                </g>
+
+                <!-- Output Q Line -->
+                <line id="gateWireQ" x1="335" y1="95" x2="475" y2="95" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+                <polygon id="gateArrowQ" points="475,88 488,95 475,102" fill="#94A3B8" />
+                <text x="502" y="100" fill="#0F172A" font-size="15" font-weight="800" class="font-mono">Q</text>
+                <text id="gateSvgValQ" x="405" y="80" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" class="font-mono">0</text>
+              </svg>
+            </div>
+
+            <p id="gateExplanation" class="text-xs sm:text-sm text-slate-600 bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5">
+              <!-- Populated by JS -->
+            </p>
+          </div>
+
+          <!-- Truth Table -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">සත්‍යතා වගුව (Truth Table)</h4>
+              <span id="truthGateLabel" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">AND</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-center border-collapse text-xs sm:text-sm font-mono">
+                <thead>
+                  <tr id="truthTableHead" class="bg-slate-200/70 text-slate-800">
+                    <!-- Populated by JS -->
+                  </tr>
+                </thead>
+                <tbody id="truthTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-3">
+              සැබෑ ලෝකයේ අනතුරු ඇඟවීම් (Alarms) සහ තේරීම් නිර්ණායක සඳහා මෙවැනි තාර්කික පරිපථ භාවිත වේ.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: Algorithm & Flowchart Step Runner (Grade 11 Unit 10) -->
+      <div id="lab-algo" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-teal-700 uppercase">අත්හදා බැලීම 04 • 11 ශ්‍රේණිය (Unit 10)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">ඇල්ගොරිතම හා ගලන සටහන් පියවර ධාවකය (Flowchart &amp; Variable Watcher)</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="algoMarkInput" class="text-xs font-bold text-slate-700">ශිෂ්‍ය ලකුණ (mark):</label>
+            <input
+              id="algoMarkInput"
+              type="number"
+              min="0"
+              max="100"
+              value="68"
+              onchange="resetAlgoRunner()"
+              class="w-20 px-2.5 py-1.5 rounded-xl border border-teal-300 font-mono font-bold text-sm"
+            />
+            <button
+              type="button"
+              onclick="stepAlgoRunner()"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white cursor-pointer"
+            >
+              ▶ ඊළඟ පියවර
+            </button>
+            <button
+              type="button"
+              onclick="resetAlgoRunner()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+            >
+              ↺ යළි සකසන්න
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          ගුරු මාර්ගෝපදේශයේ පෙන්වා දෙන පරිදි කේතකරණයට පෙර <strong>තාර්කික පියවර</strong>, <strong>තෝරා ගැනීමේ (Selection - IF/ELSE)</strong> ව්‍යුහය සහ <strong>විචල්‍ය (Variables)</strong> ක්‍රියාත්මක වන ආකාරය පියවරෙන් පියවර නිරීක්ෂණය කරන්න.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Steps List -->
+          <div class="lg:col-span-7 space-y-2.5" id="algoStepsList">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Pseudo Code & Variable Watch Box -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-slate-900 text-slate-100 p-4 font-mono text-xs leading-relaxed">
+              <div class="text-[11px] uppercase tracking-wider text-teal-300 font-bold mb-2">ව්‍යාජ කේතය (Pseudo Code)</div>
+              <div id="pseudoLine0" class="px-2 py-0.5 rounded">BEGIN</div>
+              <div id="pseudoLine1" class="px-2 py-0.5 rounded">  INPUT mark</div>
+              <div id="pseudoLine2" class="px-2 py-0.5 rounded">  IF mark &gt;= 40 THEN</div>
+              <div id="pseudoLine3" class="px-2 py-0.5 rounded">    grade = "Pass (සමත්)"</div>
+              <div id="pseudoLine4" class="px-2 py-0.5 rounded">  ELSE</div>
+              <div id="pseudoLine5" class="px-2 py-0.5 rounded">    grade = "Needs Support (අසමත්)"</div>
+              <div id="pseudoLine6" class="px-2 py-0.5 rounded">  ENDIF</div>
+              <div id="pseudoLine7" class="px-2 py-0.5 rounded">  OUTPUT grade</div>
+              <div id="pseudoLine8" class="px-2 py-0.5 rounded">END</div>
+            </div>
+
+            <div class="rounded-2xl bg-teal-50/70 border border-teal-200 p-4 space-y-2">
+              <div class="text-xs font-extrabold text-teal-900">විචල්‍ය නිරීක්ෂකය (Variable Watch)</div>
+              <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                <div class="bg-white p-2.5 rounded-xl border border-teal-100">
+                  <span class="text-slate-500 block text-[11px]">mark (Integer)</span>
+                  <span id="watchMark" class="font-bold text-slate-900 text-sm">68</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-teal-100">
+                  <span class="text-slate-500 block text-[11px]">grade (String)</span>
+                  <span id="watchGrade" class="font-bold text-teal-700 text-sm">—</span>
+                </div>
+              </div>
+              <p id="algoStatusMsg" class="text-xs text-slate-700 font-medium pt-1">
+                "ඊළඟ පියවර" ක්ලික් කර ඇල්ගොරිතමය ආරම්භ කරන්න.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 5: Client-Server & Web Request Animator (Grade 11 Units 12 & 14) -->
+      <div id="lab-web" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-600 uppercase">අත්හදා බැලීම 05 • 11 ශ්‍රේණිය (Units 12 &amp; 14)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">සේවාදායක-සේවාලාභී (Client-Server) &amp; වෙබ් පිටු ඉල්ලීම් සජීවිකරණය</h3>
+          </div>
+          <button
+            type="button"
+            onclick="triggerWebRequest()"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow cursor-pointer"
+          >
+            🌐 වෙබ් ඉල්ලීමක් යවන්න (Send Request)
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          බ්‍රව්සරයක <strong>URL</strong> එකක් ඇතුළත් කළ විට <strong>Domain Name</strong>, <strong>IP Address</strong> (අෂ්ටක 4ක්: 0–255) සහ <strong>HTML</strong> ප්‍රතිචාරය <strong>Client ↔ Server</strong> අතර ගමන් කරන ආකාරය බලන්න.
+        </p>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-white p-3 rounded-xl border border-slate-200">
+            <div><span class="font-bold text-slate-500">URL:</span> <span class="font-mono font-bold text-indigo-700">https://ict.nie.edu.lk/index.html</span></div>
+            <div><span class="font-bold text-slate-500">Domain:</span> <span class="font-mono font-bold text-slate-800">ict.nie.edu.lk</span></div>
+            <div><span class="font-bold text-slate-500">IPv4:</span> <span class="font-mono font-bold text-teal-700">192.0.2.45</span></div>
+          </div>
+
+          <svg viewBox="0 0 820 175" class="w-full min-w-[580px] h-auto">
+            <!-- Client Box -->
+            <rect x="20" y="25" width="210" height="125" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+            <text x="125" y="55" text-anchor="middle" fill="#312E81" font-size="13" font-weight="800">සේවාලාභියා (Client)</text>
+            <text x="125" y="75" text-anchor="middle" fill="#4F46E5" font-size="11" font-weight="600">Web Browser (HTTP Request)</text>
+            <rect x="36" y="90" width="178" height="44" rx="10" fill="#FFFFFF" stroke="#C7D2FE" />
+            <text id="webClientStatus" x="125" y="116" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="700">සූදානම් (Ready)</text>
+
+            <!-- Request & Response Arrows -->
+            <line x1="235" y1="68" x2="575" y2="68" stroke="#4F46E5" stroke-width="3" class="flow-line" />
+            <polygon points="575,61 588,68 575,75" fill="#4F46E5" />
+            <text x="410" y="56" text-anchor="middle" fill="#3730A3" font-size="11" font-weight="800">GET /index.html (IP: 192.0.2.45)</text>
+
+            <line x1="585" y1="115" x2="248" y2="115" stroke="#0D9488" stroke-width="3" class="flow-line" />
+            <polygon points="248,108 235,115 248,122" fill="#0D9488" />
+            <text x="410" y="135" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="800">200 OK → &lt;html&gt;&lt;body&gt;...&lt;/body&gt;&lt;/html&gt;</text>
+
+            <!-- Server Box -->
+            <rect x="590" y="25" width="210" height="125" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="695" y="55" text-anchor="middle" fill="#134E4A" font-size="13" font-weight="800">සේවාදායකය (Server)</text>
+            <text x="695" y="75" text-anchor="middle" fill="#0D9488" font-size="11" font-weight="600">Web Server / Hosting</text>
+            <rect x="606" y="90" width="178" height="44" rx="10" fill="#FFFFFF" stroke="#99F6E4" />
+            <text id="webServerStatus" x="695" y="116" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="700">HTML ගොනුව සූදානම්</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 5: කෙටි ප්‍රශ්නාවලිය (QUICK ORIENTATION QUIZ)              -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-quiz" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-600 uppercase">ප්‍රවේශ කෙටි ප්‍රශ්නාවලිය</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ICT කොතරම් රසවත්ද සහ තාර්කිකදැයි බලමු!</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              10 සහ 11 ශ්‍රේණි ගුරු මාර්ගෝපදේශ ඇසුරින් සකස් කළ ප්‍රශ්න 8කට පිළිතුරු දී එවෙලේම සිංහල පැහැදිලි කිරීම් ලබා ගන්න.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-indigo-50 border border-indigo-200 px-4 py-2.5 rounded-2xl shrink-0">
+            <div>
+              <div class="text-[11px] font-bold text-indigo-700">ඔබේ ලකුණු</div>
+              <div id="quizScoreSummary" class="font-mono font-extrabold text-xl text-indigo-950">0 / 8</div>
+            </div>
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer"
+            >
+              යළි අරඹන්න
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quizContainer" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-800">NIE O/L ICT Orientation Hub</strong> — 10 හා 11 ශ්‍රේණි තොරතුරු හා සන්නිවේදන තාක්ෂණ ගුරු මාර්ගෝපදේශ ඇසුරින් නිර්මාණය කරන ලදී.
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="switchTab('why-ict')" class="hover:text-indigo-600 font-semibold cursor-pointer">ඇයි ICT?</button>
+        <button type="button" onclick="switchTab('labs')" class="hover:text-indigo-600 font-semibold cursor-pointer">සජීවී අත්හදා බැලීම්</button>
+        <button type="button" onclick="switchTab('quiz')" class="hover:text-indigo-600 font-semibold cursor-pointer">ප්‍රශ්නාවලිය</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC (SINHALA)                        -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. GROUNDED CURRICULUM DATA: GRADE 10 (UNITS 1 - 9)
+    // -----------------------------------------------------------------------
+    const GRADE_10_UNITS = [
+      {
+        num: 1,
+        title: 'තොරතුරු ලෝකයෙහි පරිගණකයේ ස්ථානය',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        accentBorder: 'border-indigo-200',
+        summary: 'ICT හැඳින්වීම, විවිධ ක්ෂේත්‍රවල භාවිතය, පද්ධති සංරචක, දත්ත vs තොරතුරු, පරිගණක පරම්පරා සහ ලක්ෂණ.',
+        topics: [
+          'ICT නිර්වචනය හා භාවිත: ඊ-රාජ්‍ය (e-government), කෘෂිකර්මය, අධ්‍යාපනය, සෞඛ්‍යය, කර්මාන්ත සහ විනෝදාස්වාදය.',
+          'පද්ධති සංරචක (System components) සහ දත්ත (Data) vs තොරතුරු (Information): ආදානය → සැකසීම → ප්‍රතිදානය (Input → Processing → Output).',
+          'පරිගණක පරම්පරා: රික්ත නල (Vacuum tube), ට්‍රාන්සිස්ටර (Transistor), IC / LSIC / VLSIC.',
+          'පරිගණකයේ ලක්ෂණ: ප්‍රමාණය (size), ධාරිතාව (capacity), වේගය (speed), නිරවද්‍යතාව (accuracy), කාර්යක්ෂමතාව (efficiency).'
+        ],
+        diagramType: 'ipo'
+      },
+      {
+        num: 2,
+        title: 'පරිගණක දෘඪාංග',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        accentBorder: 'border-sky-200',
+        summary: 'පරිගණක වර්ගීකරණය, ආදාන/ප්‍රතිදාන/සැකසුම්/ආචයන/සන්නිවේදන උපාංග, පෝට් (Ports) සහ පරිගණක ජාල.',
+        topics: [
+          'වර්ගීකරණය: Super, Mainframe, Mini, Micro; මෙන්ම Digital සහ Hybrid පරිගණක.',
+          'පර්යන්ත (Peripherals): Keyboard, Mouse, Touch screen, Light pen, Digitizer, Microphone, Webcam, OCR, MICR, Monitor, Printer, Plotter, COM, Speaker.',
+          'Ports: PS/2, Serial, Parallel (යල්පැනගිය / obsolete), USB, RJ45, Video/HDMI, Audio; Block diagram හා ALU/CU සංඥා ගලායාම.',
+          'ජාල (Networks): දත්ත සන්නිවේදනය හා සම්පත් හුවමාරුව; NIC, guided/unguided media (twisted pair, coaxial, optical fiber), modem, hub, switch, router, NOS, LAN, MAN, WAN, වාසි හා අවාසි.'
+        ],
+        diagramType: 'network'
+      },
+      {
+        num: 3,
+        title: 'දත්ත නිරූපණය',
+        badgeColor: 'bg-violet-100 text-violet-800',
+        accentBorder: 'border-violet-200',
+        summary: '1 හා 0 ද්වීමය අවස්ථා, දශම/ද්වීමය/අෂ්ටමය/ෂඩ්දශම පරිවර්තන, ආචයන ඒකක/ධුරාවලිය සහ කේතන ක්‍රම.',
+        topics: [
+          'අවස්ථා දෙක (1 සහ 0) හා ද්වීමය නිරූපණය (binary representation).',
+          'Decimal, Binary, Octal (පාදය 8), Hexadecimal (පාදය 16) ස්ථානීය අගයන් හා පරිවර්තන (උදා: RGB වර්ණවල Hex).',
+          'ආචයන ඒකක: Bit, Byte, KB, MB, GB, TB; ධාරිතා ධුරාවලිය: Cache, RAM, ROM, Hard disk, CD, USB drives, Magnetic tape.',
+          'කේතන ක්‍රම: BCD, EBCDIC, ASCII (උදා: 65 → A), සිංහල සහ දමිළ ඇතුළත් Unicode.'
+        ],
+        diagramType: 'binary'
+      },
+      {
+        num: 4,
+        title: 'බූලියානු තර්කය හා තාර්කික ද්වාර',
+        badgeColor: 'bg-teal-100 text-teal-800',
+        accentBorder: 'border-teal-200',
+        summary: 'AND, OR, NOR, NAND, NOT තාර්කික ද්වාර, ආදාන 3ක් දක්වා සත්‍යතා වගු සහ සැබෑ ජීවිත ගැටලු විසඳීම.',
+        topics: [
+          'තාර්කික ද්වාර (Logic gates): AND, OR, NOR, NAND, NOT.',
+          'ආදාන 3ක් දක්වා සත්‍යතා වගු (Truth tables up to 3 inputs) ගොඩනැඟීම හා තේරුම් ගැනීම.',
+          'සැබෑ ජීවිත ගැටලු විසඳීම: අනතුරු ඇඟවීම් / අනතුරු හැඟවීම් පද්ධති (alarm/warning systems) සහ තේරීම් නිර්ණායක (selection criteria).'
+        ],
+        diagramType: 'gate'
+      },
+      {
+        num: 5,
+        title: 'මෙහෙයුම් පද්ධති',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        accentBorder: 'border-emerald-200',
+        summary: 'OS කාර්යභාරය, පරිශීලක අතුරුමුහුණත් විකාශනය, OS වර්ග, තැටි විභජනය/හැඩතල ගැන්වීම සහ ගොනු පද්ධතිය.',
+        topics: [
+          'මෙහෙයුම් පද්ධතියේ (OS) කාර්යභාරය සහ UI විකාශනය: Command prompt, GUI, Touch screen, Voice commands.',
+          'OS වර්ග: Single-user, Multi-user, Multi-tasking, Real-time, Distributed.',
+          'Disk partitioning සහ formatting; ගොනු පද්ධතිය: drives, folders, files & extensions, create/delete/rename/copy.',
+          'Desktop, shortcuts, screensaver සහ බලශක්ති ඉතිරිකිරීමේ (power saving) සැකසුම්.'
+        ],
+        diagramType: 'os'
+      },
+      {
+        num: 6,
+        title: 'වදන් සැකසුම් මෘදුකාංග',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        accentBorder: 'border-amber-200',
+        summary: 'ලේඛන සැකසීම, හැඩතල ගැන්වීම, වගු, අක්ෂර පරීක්ෂාව, සෙවීම/ප්‍රතිස්ථාපනය, මුද්‍රණය සහ Mail Merge.',
+        topics: [
+          'Word processing සංකල්ප, GUI, ලේඛන සෑදීම/විවෘත කිරීම/සුරැකීම (save)/වැසීම.',
+          'පෙළ (text), ඡේද (paragraphs), රූප (images) සහ හැඩතල (shapes) හැඩතල ගැන්වීම.',
+          'වගු (tables) සහ ඒකාබද්ධ කළ කොටු (merged cells), Spell check, Find & Replace, Page setup & printing.',
+          'ලිපි මිශ්‍රණය (Mail Merge) භාවිතයෙන් එකම ලිපියක් බහු ලබන්නන්ට සකස් කිරීම.'
+        ],
+        diagramType: 'office'
+      },
+      {
+        num: 7,
+        title: 'පැතුරුම්පත්',
+        badgeColor: 'bg-lime-100 text-lime-800',
+        accentBorder: 'border-lime-200',
+        summary: 'පැතුරුම්පත් GUI, සූත්‍ර හා ක්‍රියාකාරක, සාපේක්ෂ/නිරපේක්ෂ කොටු යොමු සහ ප්‍රස්ථාර නිර්මාණය.',
+        topics: [
+          'Spreadsheet සංකල්ප හා GUI: worksheets, columns, rows, cells; labels, numbers, formulas.',
+          'අංක ගණිත කාරක (+, -, *, /, ^) සහ cell references; ශ්‍රිත (functions): SUM, AVERAGE, MAX, MIN, COUNT.',
+          'දශම ස්ථාන හා හැඩතල ගැන්වීම; Relative vs. Absolute cell references.',
+          'ප්‍රස්ථාර (Charts): Column, Bar, Line, Pie ප්‍රස්ථාර මඟින් දත්ත දෘශ්‍යමාන කිරීම.'
+        ],
+        diagramType: 'office'
+      },
+      {
+        num: 8,
+        title: 'ඉලෙක්ට්‍රොනික සමර්පණ',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        accentBorder: 'border-orange-200',
+        summary: 'සමර්පණ සැලසුම් කිරීම, ස්ලයිඩ තේමා/පිරිසැලසුම්, බහුමාධ්‍ය, සංක්‍රමණ/සජීවිකරණ සහ සරල සමාකරණ.',
+        topics: [
+          'සමර්පණ භාවිතයේ යහපත් පිළිවෙත් සහ කඩදාසියක මූලික සැලසුම් කිරීම (planning on paper).',
+          'Slide layout / themes, text, images, video, audio ඇතුළත් කිරීම.',
+          'Slide transitions සහ object animations; සරල සමාකරණ (simple simulations) නිර්මාණය.'
+        ],
+        diagramType: 'office'
+      },
+      {
+        num: 9,
+        title: 'සරල දත්ත සමුදා',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        accentBorder: 'border-rose-200',
+        summary: 'ඉලෙක්ට්‍රොනික නොවන ක්‍රම හා සැසඳීම, දත්ත සමුදා ලක්ෂණ, Primary/Foreign Keys, Forms, Queries සහ Reports.',
+        topics: [
+          'දත්ත සමුදා vs ඉලෙක්ට්‍රොනික නොවන ක්‍රම; වාසි හා ලක්ෂණ: non-redundancy, efficiency, accuracy, consistency, security, validity, simplicity, integrity.',
+          'Tables, records, fields, field names/types/size; Primary Key, Foreign Key සහ සබඳතා (relationships).',
+          'SQL රහිතව Queries සැකසීම, Forms සහ Reports නිර්මාණය.'
+        ],
+        diagramType: 'db'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. GROUNDED CURRICULUM DATA: GRADE 11 (UNITS 10 - 15)
+    // -----------------------------------------------------------------------
+    const GRADE_11_UNITS = [
+      {
+        num: 10,
+        title: 'ගැටලු විසඳීම සඳහා ක්‍රමලේඛ නිර්මාණය',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        accentBorder: 'border-indigo-200',
+        summary: 'ගැටලු විශ්ලේෂණය, පාලන ව්‍යුහ (Sequence, Selection, Iteration), ගලන සටහන්/ව්‍යාජ කේත, අරාවන් සහ භාෂා පරිණාමය.',
+        topics: [
+          'ගැටලු විශ්ලේෂණය: ආදාන (inputs), ප්‍රතිදාන (outputs) සහ විකල්ප විසඳුම් (alternative solutions).',
+          'ඇල්ගොරිතම හා පාලන ව්‍යුහ: Sequence, Selection (simple/nested IF, compound conditions, Switch/Case), Iteration (definite/indefinite, condition at start/end).',
+          'Flowcharts & Pseudo code → ක්‍රමලේඛන භාෂා; Variables & constants, data types (Logical, Numeric: Integer, Float, Character/String), operators (arithmetic, comparison, logical AND/OR/NOT) & precedence.',
+          '1D Arrays, Sub-programs / modular approach; භාෂා පරිණාමය: machine, assembly, high-level, translators (interpreter, compiler), syntax vs. runtime errors.'
+        ],
+        diagramType: 'algo'
+      },
+      {
+        num: 11,
+        title: 'තොරතුරු පද්ධති සංවර්ධන ක්‍රියාවලිය',
+        badgeColor: 'bg-teal-100 text-teal-800',
+        accentBorder: 'border-teal-200',
+        summary: 'හස්තීය/පරිගණකගත/තොරතුරු පද්ධති, දත්ත ගලායාම, තීරණ ගැනීම සහ SDLC අදියර 6.',
+        topics: [
+          'Manual, computerized සහ information systems; inputs, processes, outputs, data flows සහ decision-making.',
+          'SDLC අදියර: (1) අවශ්‍යතා හඳුනාගැනීම/විශ්ලේෂණය හා ශක්‍යතාව (requirement identification/analysis & feasibility), (2) විසඳුම් සැලසුම් කිරීම (solution design).',
+          '(3) ක්‍රියාත්මක කිරීම/කේතකරණය (implementation/coding), (4) පරීක්ෂා කිරීම හා දෝෂ ඉවත් කිරීම (testing & debugging), (5) යෙදවීම (deployment), (6) නඩත්තුව (maintenance).'
+        ],
+        diagramType: 'sdlc'
+      },
+      {
+        num: 12,
+        title: 'අන්තර්ජාලය',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        accentBorder: 'border-sky-200',
+        summary: 'URL, IP ලිපින (අෂ්ටක 4: 0–255), Domain Names, Client-Server ආකෘතිය සහ අන්තර්ජාල සේවා.',
+        topics: [
+          'URL, IP address (4 octets 0–255) සහ Domain names; Client-Server ආකෘතිය.',
+          'අන්තර්ජාල සේවා: Email (CC, BCC, attachments), WWW, FTP, remote access, collaboration, file sharing.',
+          'Multimedia streaming, cloud concepts, search engines, IM, video conferencing සහ social networks.'
+        ],
+        diagramType: 'web'
+      },
+      {
+        num: 13,
+        title: 'බහුමාධ්‍ය',
+        badgeColor: 'bg-purple-100 text-purple-800',
+        accentBorder: 'border-purple-200',
+        summary: 'ස්ථිති ග්‍රැෆික්ස් (Pixels, Resolution, Raster vs Vector, Compression), 2D සජීවිකරණ සහ ශ්‍රව්‍ය/දෘශ්‍ය ඒකාබද්ධ කිරීම.',
+        topics: [
+          'Static graphics: pixels, resolution, size, color, lossy/lossless compression, raster vs. vector, layers, filters.',
+          '2D animation: layers, timeline/frames, frame rate, keyframes, motion/shape/color tweening.',
+          'ශ්‍රව්‍ය/දෘශ්‍ය සංස්කරණය (Audio/visual editing) සහ බහුමාධ්‍ය ඒකාබද්ධ කිරීම (multimedia integration).'
+        ],
+        diagramType: 'media'
+      },
+      {
+        num: 14,
+        title: 'සරල වෙබ් අඩවි නිර්මාණය',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        accentBorder: 'border-amber-200',
+        summary: 'සැලසුම් කිරීම, මූලික HTML ටැග්, Authoring Tools, CMS භූමිකා (Creator, Editor, Publisher, Administrator, User) සහ ප්‍රකාශනය.',
+        topics: [
+          'සැලසුම් කිරීම, ඉලක්කගත ප්‍රේක්ෂකයන් (target audience) සහ පිරිසැලසුම (layout).',
+          'මූලික HTML: plain text vs. hypertext, HTML ව්‍යුහය (head, title, body), මූලික tags, text formatting/colors, images, hyperlinks.',
+          'Web authoring tools සහ CMS workflows/roles: Creator, Editor, Publisher, Administrator, User; දේශීය පරීක්ෂාව (local testing) හා ප්‍රකාශනය/hosting.'
+        ],
+        diagramType: 'web'
+      },
+      {
+        num: 15,
+        title: 'ICT වාසි හා මතුවන ගැටලු',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        accentBorder: 'border-rose-200',
+        summary: 'ක්ෂේත්‍ර භාවිත, නීතිමය/ආචාරධර්ම, භෞතික/තාර්කික ආරක්ෂාව, සෞඛ්‍යය/පරිසරය සහ ඩිජිටල් බෙදීම.',
+        topics: [
+          'ක්ෂේත්‍ර: සෞඛ්‍යය (tele-medicine, remote monitoring, CAT/MRI, clinical history/prescriptions/lab reports), අධ්‍යාපනය (e-learning, LMS, school MIS), කෘෂිකර්මය (greenhouses, market/weather/pest control, yield optimization), කර්මාන්ත (CAD, CAM, robotics), ව්‍යාපාර (e-commerce, online stock trading, advertising, BPO), විනෝදාස්වාදය.',
+          'නීතිමය හා ආචාරධර්ම කරුණු, ශ්‍රී ලාංකික නීතිමය පසුබිම සහ සාධාරණ භාවිතය (fair use).',
+          'ආරක්ෂාව: භෞතික (UPS, lightning arrestor, surge protector, dust/moisture/temperature) හා තාර්කික (passwords, backups, malware: virus, worm, trojan, spyware, composite threats, firewalls).',
+          'සෞඛ්‍යය (RSI, eye strain), පරිසරය (e-waste & safe disposal) සහ සමාජයීය කරුණු (digital divide, digital bridge, loss of manual skills, tech job & equal opportunities).'
+        ],
+        diagramType: 'ethics'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. MINI SVG DIAGRAMS FOR UNIT CARDS
+    // -----------------------------------------------------------------------
+    function renderMiniSvg(type) {
+      switch (type) {
+        case 'ipo':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="8" y="14" width="84" height="36" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+            <text x="50" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#3730A3">INPUT (දත්ත)</text>
+            <path d="M96 32h22" stroke="#6366F1" stroke-width="2" class="flow-line"/>
+            <rect x="120" y="14" width="82" height="36" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="161" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#0F766E">PROCESS</text>
+            <path d="M206 32h22" stroke="#0D9488" stroke-width="2" class="flow-line"/>
+            <rect x="230" y="14" width="82" height="36" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+            <text x="271" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">OUTPUT (තොරතුරු)</text>
+          </svg>`;
+        case 'network':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <circle cx="52" cy="32" r="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+            <text x="52" y="36" text-anchor="middle" font-size="9" font-weight="800" fill="#0369A1">LAN</text>
+            <line x1="70" y1="32" x2="138" y2="32" stroke="#0284C7" stroke-width="2" class="flow-line"/>
+            <rect x="138" y="16" width="44" height="32" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+            <text x="160" y="35" text-anchor="middle" font-size="8.5" font-weight="800" fill="#92400E">Router</text>
+            <line x1="184" y1="32" x2="250" y2="32" stroke="#0D9488" stroke-width="2" class="flow-line"/>
+            <circle cx="268" cy="32" r="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="268" y="36" text-anchor="middle" font-size="9" font-weight="800" fill="#0F766E">WAN</text>
+          </svg>`;
+        case 'binary':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="12" y="12" width="140" height="40" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+            <text x="82" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#5B21B6" class="font-mono">1 0 1 0 0 0 0 1</text>
+            <text x="235" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">Bit → Byte → KB</text>
+            <text x="235" y="43" text-anchor="middle" font-size="9" font-weight="700" fill="#7C3AED">ASCII / Unicode</text>
+          </svg>`;
+        case 'gate':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <line x1="25" y1="22" x2="115" y2="22" stroke="#0D9488" stroke-width="2.5"/>
+            <line x1="25" y1="42" x2="115" y2="42" stroke="#6366F1" stroke-width="2.5"/>
+            <path d="M115 12 H150 A20 20 0 0 1 150 52 H115 Z" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+            <text x="136" y="36" text-anchor="middle" font-size="9" font-weight="800" fill="#312E81">AND</text>
+            <line x1="170" y1="32" x2="290" y2="32" stroke="#0D9488" stroke-width="2.5" class="flow-line"/>
+            <text x="245" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#0F766E">Truth Table</text>
+          </svg>`;
+        case 'os':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="14" y="12" width="292" height="40" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+            <text x="160" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#065F46">Operating System (CLI • GUI • Touch • Voice)</text>
+            <text x="160" y="44" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">Drives • Folders • Files • Extensions</text>
+          </svg>`;
+        case 'office':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="14" y="14" width="88" height="36" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="58" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">Docs / MailMerge</text>
+            <rect x="116" y="14" width="88" height="36" rx="7" fill="#ECFCCB" stroke="#65A30D" stroke-width="1.5"/>
+            <text x="160" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3F6212">SUM / Charts</text>
+            <rect x="218" y="14" width="88" height="36" rx="7" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+            <text x="262" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A3412">Slides / Motion</text>
+          </svg>`;
+        case 'db':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="20" y="13" width="110" height="38" rx="7" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+            <text x="75" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#9F1239">Table (Primary Key)</text>
+            <text x="75" y="43" text-anchor="middle" font-size="8" fill="#BE123C">Fields &amp; Records</text>
+            <line x1="132" y1="32" x2="188" y2="32" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="190" y="13" width="110" height="38" rx="7" fill="#FDF2F8" stroke="#DB2777" stroke-width="1.5"/>
+            <text x="245" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#9D174D">Forms • Queries • Reports</text>
+            <text x="245" y="43" text-anchor="middle" font-size="8" fill="#BE185D">Foreign Key Link</text>
+          </svg>`;
+        case 'algo':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="14" y="16" width="76" height="32" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+            <text x="52" y="35" text-anchor="middle" font-size="9" font-weight="800" fill="#3730A3">Start / Input</text>
+            <polygon points="160,10 205,32 160,54 115,32" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="160" y="35" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0F766E">IF / Loop</text>
+            <rect x="228" y="16" width="78" height="32" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+            <text x="267" y="35" text-anchor="middle" font-size="9" font-weight="800" fill="#92400E">Pseudo / Output</text>
+          </svg>`;
+        case 'sdlc':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <text x="160" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">Analysis → Design → Coding → Testing → Deploy → Maintain</text>
+            <text x="160" y="44" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Manual • Computerized • Information Systems</text>
+          </svg>`;
+        case 'web':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <rect x="14" y="15" width="90" height="34" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+            <text x="59" y="35" text-anchor="middle" font-size="9" font-weight="800" fill="#0369A1">URL / IP / DNS</text>
+            <line x1="106" y1="32" x2="212" y2="32" stroke="#0284C7" stroke-width="2" class="flow-line"/>
+            <rect x="214" y="15" width="92" height="34" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="260" y="35" text-anchor="middle" font-size="9" font-weight="800" fill="#0F766E">HTML / CMS</text>
+          </svg>`;
+        case 'media':
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <text x="160" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6B21A8">Raster vs Vector • Pixels &amp; Compression</text>
+            <text x="160" y="44" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7E22CE">Layers • Keyframes • Tweening • Audio/Video</text>
+          </svg>`;
+        case 'ethics':
+        default:
+          return `<svg viewBox="0 0 320 64" class="w-full h-14 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5">
+            <text x="160" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9F1239">Health • Agri • Edu • Industry • Security &amp; Ethics</text>
+            <text x="160" y="44" text-anchor="middle" font-size="8.5" font-weight="700" fill="#BE123C">UPS / Firewall / Malware / e-Waste / Digital Bridge</text>
+          </svg>`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. RENDER UNIT CARDS (GRADE 10 & GRADE 11)
+    // -----------------------------------------------------------------------
+    function renderUnitCards() {
+      const g10Container = document.getElementById('grade10Grid');
+      const g11Container = document.getElementById('grade11Grid');
+
+      g10Container.innerHTML = GRADE_10_UNITS.map((unit) => buildUnitCardHtml(unit, 10)).join('');
+      g11Container.innerHTML = GRADE_11_UNITS.map((unit) => buildUnitCardHtml(unit, 11)).join('');
+    }
+
+    function buildUnitCardHtml(unit, grade) {
+      const cardId = `unit-card-${grade}-${unit.num}`;
+      const bodyId = `unit-body-${grade}-${unit.num}`;
+      const iconId = `unit-icon-${grade}-${unit.num}`;
+
+      return `
+        <article id="${cardId}" class="bg-white rounded-2xl border ${unit.accentBorder} shadow-card hover:shadow-soft transition-all flex flex-col justify-between overflow-hidden">
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${unit.badgeColor}">
+                නිපුණතාව ${unit.num} • ${grade} ශ්‍රේණිය
+              </span>
+              <button
+                type="button"
+                onclick="toggleUnitCard(${grade}, ${unit.num})"
+                aria-expanded="false"
+                aria-controls="${bodyId}"
+                class="text-xs font-bold text-slate-600 hover:text-indigo-700 flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-slate-100 cursor-pointer"
+              >
+                <span>විස්තර</span>
+                <span id="${iconId}" class="font-mono text-sm">+</span>
+              </button>
+            </div>
+
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">
+              ${unit.title}
+            </h3>
+
+            ${renderMiniSvg(unit.diagramType)}
+
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ${unit.summary}
+            </p>
+          </div>
+
+          <!-- Expandable Syllabus Points -->
+          <div id="${bodyId}" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/70 space-y-2">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              ප්‍රධාන විෂය කරුණු (ගුරු මාර්ගෝපදේශය)
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+              ${unit.topics.map((t) => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleUnitCard(grade, num, forceState = null) {
+      const body = document.getElementById(`unit-body-${grade}-${num}`);
+      const icon = document.getElementById(`unit-icon-${grade}-${num}`);
+      if (!body || !icon) return;
+
+      const shouldOpen = forceState !== null ? forceState : body.classList.contains('hidden');
+      if (shouldOpen) {
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        body.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    function expandAllUnits(grade, openAll) {
+      const list = grade === 10 ? GRADE_10_UNITS : GRADE_11_UNITS;
+      list.forEach((u) => toggleUnitCard(grade, u.num, openAll));
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. NAVIGATION & AIMS TOGGLE
+    // -----------------------------------------------------------------------
+    let currentTab = 'why-ict';
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll('.tab-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+      const targetSec = document.getElementById(`section-${tabName}`);
+      if (targetSec) {
+        targetSec.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        if (isActive) {
+          btn.className =
+            'nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer border bg-indigo-600 text-white border-indigo-600 shadow-sm flex items-center gap-1.5';
+        } else {
+          btn.className =
+            'nav-tab whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border bg-white text-slate-700 border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-1.5';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAimMode(mode) {
+      const btnNat = document.getElementById('aimBtnNational');
+      const btnCrs = document.getElementById('aimBtnCourse');
+      const box = document.getElementById('aimContentBox');
+
+      if (mode === 'national') {
+        btnNat.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        btnCrs.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        box.innerHTML = `
+          <strong class="text-indigo-900">ජාතික අරමුණු සමඟ සම්බන්ධය:</strong> ශ්‍රී ලංකාවේ ජාතික අධ්‍යාපන අරමුණුවලට අනුකූලව තාර්කික චින්තනය, නිර්මාණශීලීත්වය, වගකීම්සහගත පුරවැසිභාවය සහ වෙනස්වන ආර්ථික/සමාජ අභියෝගවලට සාර්ථකව මුහුණ දිය හැකි පුද්ගලයෙකු ගොඩනැඟීමට ICT විෂය දායක වේ.
+        `;
+      } else {
+        btnCrs.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white cursor-pointer';
+        btnNat.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        box.innerHTML = `
+          <strong class="text-teal-900">පාඨමාලා අරමුණු:</strong> පරිගණක පද්ධති හා දත්ත නිරූපණය තේරුම් ගැනීම, යෙදුම් මෘදුකාංග හා දත්ත සමුදා ඵලදායීව භාවිත කිරීම, ගැටලු විසඳීම සඳහා ඇල්ගොරිතම/ක්‍රමලේඛ සැලසුම් කිරීම, වෙබ් හා බහුමාධ්‍ය නිර්මාණය කිරීම සහ සදාචාරාත්මකව/ආරක්ෂිතව ICT භාවිත කිරීම.
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. LAB 1: IPO ANIMATION LOGIC
+    // -----------------------------------------------------------------------
+    let ipoPlaying = true;
+
+    function setIpoScenario(type) {
+      const btnMarks = document.getElementById('ipoBtnMarks');
+      const btnWeather = document.getElementById('ipoBtnWeather');
+
+      if (type === 'marks') {
+        btnMarks.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        btnWeather.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        document.getElementById('ipoDataText').textContent = '78, 84, 62, 91';
+        document.getElementById('ipoDataSub').textContent = 'විෂය ලකුණු 4ක් (අමු දත්ත)';
+        document.getElementById('ipoProcessText').textContent = 'මධ්‍යන්‍යය & ශ්‍රේණිය';
+        document.getElementById('ipoProcessSub').textContent = '315 ÷ 4 = 78.75';
+        document.getElementById('ipoInfoText').textContent = 'සාමාන්‍යය: 78.75 (A)';
+        document.getElementById('ipoInfoSub').textContent = 'තීරණ ගැනීමට සුදුසු තොරතුර';
+      } else {
+        btnWeather.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white cursor-pointer';
+        btnMarks.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        document.getElementById('ipoDataText').textContent = '29°C, 31°C, 34°C, 33°C';
+        document.getElementById('ipoDataSub').textContent = 'පැය 4ක උෂ්ණත්ව වාර්තා';
+        document.getElementById('ipoProcessText').textContent = 'ප්‍රවණතා විශ්ලේෂණය';
+        document.getElementById('ipoProcessSub').textContent = 'උපරිමය: 34°C | මධ්‍ය: 31.75°C';
+        document.getElementById('ipoInfoText').textContent = 'දහවල් උෂ්ණත්වය ඉහළයි';
+        document.getElementById('ipoInfoSub').textContent = 'කෘෂිකර්ම/සැලසුම් තොරතුර';
+      }
+    }
+
+    function toggleIpoAnimation() {
+      ipoPlaying = !ipoPlaying;
+      const btn = document.getElementById('ipoToggleBtn');
+      const l1 = document.getElementById('ipoLine1');
+      const l2 = document.getElementById('ipoLine2');
+
+      if (ipoPlaying) {
+        l1.classList.remove('flow-line-paused');
+        l2.classList.remove('flow-line-paused');
+        btn.textContent = '⏸ විරාමය';
+      } else {
+        l1.classList.add('flow-line-paused');
+        l2.classList.add('flow-line-paused');
+        btn.textContent = '▶ ක්‍රියාත්මක කරන්න';
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. LAB 2: NUMBER SYSTEM CONVERTER
+    // -----------------------------------------------------------------------
+    function updateNumberLab(rawVal) {
+      let num = parseInt(rawVal, 10);
+      if (isNaN(num)) num = 0;
+      if (num < 0) num = 0;
+      if (num > 255) num = 255;
+
+      document.getElementById('decInput').value = num;
+      document.getElementById('decSlider').value = num;
+
+      const bin = num.toString(2).padStart(8, '0');
+      const oct = num.toString(8).toUpperCase();
+      const hex = num.toString(16).toUpperCase().padStart(2, '0');
+
+      document.getElementById('outBinary').textContent = bin;
+      document.getElementById('outOctal').textContent = oct;
+      document.getElementById('outHex').textContent = hex;
+
+      // Printable ASCII check
+      const asciiDisplay = num >= 32 && num <= 126 ? `'${String.fromCharCode(num)}'` : '(පාලන/විශේෂ කේතය)';
+      document.getElementById('outAscii').textContent = asciiDisplay;
+
+      // Sample RGB color using Hex byte
+      const rgbHex = `#${hex}${hex}${hex}`;
+      document.getElementById('rgbSwatch').style.backgroundColor = rgbHex;
+      document.getElementById('rgbHexCode').textContent = rgbHex;
+    }
+
+    function setPresetDec(val) {
+      updateNumberLab(val);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. LAB 3: LOGIC GATE SIMULATOR (AND, OR, NOT, NAND, NOR)
+    // -----------------------------------------------------------------------
+    let currentGate = 'AND';
+    let inputA = 0;
+    let inputB = 0;
+
+    function selectGate(gate) {
+      currentGate = gate;
+      document.querySelectorAll('.gate-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-gate') === gate;
+        btn.className = active
+          ? 'gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer bg-indigo-600 text-white shadow-sm'
+          : 'gate-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderGateLab();
+    }
+
+    function toggleGateInput(which) {
+      if (which === 'A') {
+        inputA = inputA === 0 ? 1 : 0;
+      } else {
+        inputB = inputB === 0 ? 1 : 0;
+      }
+      renderGateLab();
+    }
+
+    function computeGateOutput(gate, a, b) {
+      switch (gate) {
+        case 'AND': return a & b;
+        case 'OR': return a | b;
+        case 'NOT': return a === 0 ? 1 : 0;
+        case 'NAND': return (a & b) === 1 ? 0 : 1;
+        case 'NOR': return (a | b) === 1 ? 0 : 1;
+        default: return 0;
+      }
+    }
+
+    function renderGateLab() {
+      const isNot = currentGate === 'NOT';
+      const btnB = document.getElementById('btnInputB');
+      const wireBGroup = document.getElementById('gateWireBGroup');
+
+      if (isNot) {
+        btnB.classList.add('opacity-40', 'pointer-events-none');
+        wireBGroup.classList.add('hidden');
+      } else {
+        btnB.classList.remove('opacity-40', 'pointer-events-none');
+        wireBGroup.classList.remove('hidden');
+      }
+
+      const q = computeGateOutput(currentGate, inputA, inputB);
+
+      // Update switch buttons
+      document.getElementById('valA').textContent = inputA;
+      document.getElementById('valB').textContent = inputB;
+      document.getElementById('valQ').textContent = q;
+
+      const btnA = document.getElementById('btnInputA');
+      btnA.className = inputA === 1
+        ? 'px-4 py-2.5 rounded-xl font-mono font-bold text-sm border cursor-pointer bg-teal-600 text-white border-teal-700'
+        : 'px-4 py-2.5 rounded-xl font-mono font-bold text-sm border cursor-pointer bg-slate-100 text-slate-800 border-slate-300';
+
+      btnB.className = (isNot ? 'opacity-40 pointer-events-none ' : '') + (inputB === 1
+        ? 'px-4 py-2.5 rounded-xl font-mono font-bold text-sm border cursor-pointer bg-teal-600 text-white border-teal-700'
+        : 'px-4 py-2.5 rounded-xl font-mono font-bold text-sm border cursor-pointer bg-slate-100 text-slate-800 border-slate-300');
+
+      // Update SVG wires & values
+      const colorA = inputA === 1 ? '#0D9488' : '#94A3B8';
+      const colorB = inputB === 1 ? '#0D9488' : '#94A3B8';
+      const colorQ = q === 1 ? '#4F46E5' : '#94A3B8';
+
+      document.getElementById('gateWireA').setAttribute('stroke', colorA);
+      document.getElementById('gateWireB').setAttribute('stroke', colorB);
+      document.getElementById('gateWireQ').setAttribute('stroke', colorQ);
+      document.getElementById('gateArrowQ').setAttribute('fill', colorQ);
+
+      document.getElementById('gateSvgValA').textContent = inputA;
+      document.getElementById('gateSvgValB').textContent = inputB;
+      document.getElementById('gateSvgValQ').textContent = q;
+
+      // Draw Gate Shape
+      const shapeGroup = document.getElementById('gateShapeGroup');
+      if (currentGate === 'AND' || currentGate === 'NAND') {
+        const bubble = currentGate === 'NAND' ? `<circle cx="136" cy="60" r="7" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.5"/>` : '';
+        shapeGroup.innerHTML = `
+          <path d="M0 10 H65 A50 50 0 0 1 65 110 H0 Z" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.5"/>
+          ${bubble}
+          <text x="58" y="65" text-anchor="middle" fill="#312E81" font-size="14" font-weight="800" class="font-mono">${currentGate}</text>
+        `;
+      } else if (currentGate === 'OR' || currentGate === 'NOR') {
+        const bubble = currentGate === 'NOR' ? `<circle cx="136" cy="60" r="7" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.5"/>` : '';
+        shapeGroup.innerHTML = `
+          <path d="M0 10 Q40 60 0 110 Q75 110 128 60 Q75 10 0 10 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5"/>
+          ${bubble}
+          <text x="65" y="65" text-anchor="middle" fill="#0F766E" font-size="14" font-weight="800" class="font-mono">${currentGate}</text>
+        `;
+      } else {
+        // NOT gate
+        shapeGroup.innerHTML = `
+          <polygon points="10,18 112,60 10,102" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+          <circle cx="120" cy="60" r="7" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+          <text x="48" y="65" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800" class="font-mono">NOT</text>
+        `;
+      }
+
+      // Explanation text in Sinhala
+      const explanations = {
+        AND: 'AND ද්වාරය: ආදාන A සහ B යන දෙකම 1 වූ විට පමණක් ප්‍රතිදානය Q = 1 වේ. (උදා: ආරක්ෂක අනතුරු ඇඟවීමක් ක්‍රියාත්මක වීමට සංවේදක දෙකම සක්‍රීය විය යුතු අවස්ථා).',
+        OR: 'OR ද්වාරය: ආදාන A හෝ B (හෝ දෙකම) 1 වූ විට ප්‍රතිදානය Q = 1 වේ. දෙකම 0 නම් Q = 0 වේ.',
+        NOT: 'NOT ද්වාරය (Inverter): ආදානයේ ප්‍රතිවිරුද්ධ අගය ප්‍රතිදානය කරයි. A = 0 නම් Q = 1 වන අතර, A = 1 නම් Q = 0 වේ.',
+        NAND: 'NAND ද්වාරය: AND ද්වාරයේ ප්‍රතිඵලය ප්‍රතිලෝම (NOT) කරයි. A සහ B දෙකම 1 වූ විට පමණක් Q = 0 වේ.',
+        NOR: 'NOR ද්වාරය: OR ද්වාරයේ ප්‍රතිඵලය ප්‍රතිලෝම (NOT) කරයි. A සහ B දෙකම 0 වූ විට පමණක් Q = 1 වේ.'
+      };
+      document.getElementById('gateExplanation').textContent = explanations[currentGate];
+
+      // Render Truth Table & highlight current row
+      document.getElementById('truthGateLabel').textContent = currentGate;
+      const headEl = document.getElementById('truthTableHead');
+      const bodyEl = document.getElementById('truthTableBody');
+
+      if (isNot) {
+        headEl.innerHTML = `<th class="py-2 px-3 border border-slate-300">A</th><th class="py-2 px-3 border border-slate-300">Q (NOT A)</th>`;
+        const rows = [0, 1].map((aVal) => {
+          const outVal = computeGateOutput('NOT', aVal, 0);
+          const activeRow = aVal === inputA;
+          return `
+            <tr class="${activeRow ? 'bg-indigo-100 font-extrabold text-indigo-950' : 'bg-white text-slate-700'}">
+              <td class="py-2 px-3 border border-slate-200">${aVal}</td>
+              <td class="py-2 px-3 border border-slate-200">${outVal}</td>
+            </tr>
+          `;
+        });
+        bodyEl.innerHTML = rows.join('');
+      } else {
+        headEl.innerHTML = `<th class="py-2 px-3 border border-slate-300">A</th><th class="py-2 px-3 border border-slate-300">B</th><th class="py-2 px-3 border border-slate-300">Q (${currentGate})</th>`;
+        const pairs = [
+          [0, 0],
+          [0, 1],
+          [1, 0],
+          [1, 1]
+        ];
+        bodyEl.innerHTML = pairs.map(([aVal, bVal]) => {
+          const outVal = computeGateOutput(currentGate, aVal, bVal);
+          const activeRow = aVal === inputA && bVal === inputB;
+          return `
+            <tr class="${activeRow ? 'bg-indigo-100 font-extrabold text-indigo-950' : 'bg-white text-slate-700'}">
+              <td class="py-2 px-3 border border-slate-200">${aVal}</td>
+              <td class="py-2 px-3 border border-slate-200">${bVal}</td>
+              <td class="py-2 px-3 border border-slate-200">${outVal}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. LAB 4: ALGORITHM & FLOWCHART STEP RUNNER
+    // -----------------------------------------------------------------------
+    const ALGO_STEPS = [
+      { id: 0, text: 'ආරම්භය (Start / BEGIN): ඇල්ගොරිතමය ක්‍රියාත්මක වීම ආරම්භ වේ.', pseudoLine: 0 },
+      { id: 1, text: 'ආදානය (Input): ශිෂ්‍යයාගේ ලකුණ (mark) විචල්‍යයට ලබා ගනී.', pseudoLine: 1 },
+      { id: 2, text: 'තීරණය / තෝරා ගැනීම (Selection IF): mark >= 40 දැයි පරීක්ෂා කරයි.', pseudoLine: 2 },
+      { id: 3, text: 'ශාඛා ක්‍රියාත්මක කිරීම (Branch): කොන්දේසිය අනුව grade අගය තීරණය වේ.', pseudoLine: 3 },
+      { id: 4, text: 'ප්‍රතිදානය (Output) & අවසානය (END): ප්‍රතිඵලය (grade) පෙන්වා අවසන් වේ.', pseudoLine: 7 }
+    ];
+
+    let algoStepIndex = -1;
+
+    function renderAlgoStepsList() {
+      const container = document.getElementById('algoStepsList');
+      container.innerHTML = ALGO_STEPS.map((st, idx) => {
+        const isCurrent = idx === algoStepIndex;
+        const isDone = idx < algoStepIndex;
+        let cls = 'p-3.5 rounded-xl border text-xs sm:text-sm transition ';
+        if (isCurrent) {
+          cls += 'bg-teal-50 border-teal-500 text-teal-950 font-bold shadow-sm';
+        } else if (isDone) {
+          cls += 'bg-slate-50 border-slate-200 text-slate-600';
+        } else {
+          cls += 'bg-white border-slate-200/80 text-slate-700';
+        }
+        return `<div class="${cls}">${st.text}</div>`;
+      }).join('');
+    }
+
+    function highlightPseudoLine(lineIdx) {
+      for (let i = 0; i <= 8; i++) {
+        const el = document.getElementById(`pseudoLine${i}`);
+        if (!el) continue;
+        if (i === lineIdx) {
+          el.className = 'px-2 py-0.5 rounded bg-teal-500/30 text-teal-200 font-bold';
+        } else {
+          el.className = 'px-2 py-0.5 rounded text-slate-200';
+        }
+      }
+    }
+
+    function stepAlgoRunner() {
+      let markVal = parseInt(document.getElementById('algoMarkInput').value, 10);
+      if (isNaN(markVal)) markVal = 0;
+      if (markVal < 0) markVal = 0;
+      if (markVal > 100) markVal = 100;
+      document.getElementById('algoMarkInput').value = markVal;
+
+      if (algoStepIndex < ALGO_STEPS.length - 1) {
+        algoStepIndex++;
+      } else {
+        algoStepIndex = 0;
+      }
+
+      document.getElementById('watchMark').textContent = markVal;
+      const isPass = markVal >= 40;
+      const gradeStr = isPass ? 'Pass (සමත්)' : 'Needs Support (අසමත්)';
+
+      if (algoStepIndex === 0) {
+        document.getElementById('watchGrade').textContent = '—';
+        highlightPseudoLine(0);
+        document.getElementById('algoStatusMsg').textContent = 'ඇල්ගොරිතමය ආරම්භ විය.';
+      } else if (algoStepIndex === 1) {
+        document.getElementById('watchGrade').textContent = '—';
+        highlightPseudoLine(1);
+        document.getElementById('algoStatusMsg').textContent = `mark විචල්‍යයට ${markVal} ලැබුණි.`;
+      } else if (algoStepIndex === 2) {
+        highlightPseudoLine(2);
+        document.getElementById('algoStatusMsg').textContent = isPass
+          ? `${markVal} >= 40 සත්‍ය (TRUE) වේ → THEN ශාඛාවට යයි.`
+          : `${markVal} >= 40 අසත්‍ය (FALSE) වේ → ELSE ශාඛාවට යයි.`;
+      } else if (algoStepIndex === 3) {
+        document.getElementById('watchGrade').textContent = gradeStr;
+        highlightPseudoLine(isPass ? 3 : 5);
+        document.getElementById('algoStatusMsg').textContent = `grade = "${gradeStr}" ලෙස සකසන ලදී.`;
+      } else if (algoStepIndex === 4) {
+        document.getElementById('watchGrade').textContent = gradeStr;
+        highlightPseudoLine(7);
+        document.getElementById('algoStatusMsg').textContent = `ප්‍රතිදානය: ${gradeStr} (ලකුණ: ${markVal}).`;
+      }
+
+      renderAlgoStepsList();
+    }
+
+    function resetAlgoRunner() {
+      algoStepIndex = -1;
+      const markVal = parseInt(document.getElementById('algoMarkInput').value, 10) || 0;
+      document.getElementById('watchMark').textContent = markVal;
+      document.getElementById('watchGrade').textContent = '—';
+      highlightPseudoLine(-1);
+      document.getElementById('algoStatusMsg').textContent = '"ඊළඟ පියවර" ක්ලික් කර ඇල්ගොරිතමය ආරම්භ කරන්න.';
+      renderAlgoStepsList();
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. LAB 5: CLIENT-SERVER WEB REQUEST ANIMATOR
+    // -----------------------------------------------------------------------
+    let webAnimTimer = null;
+
+    function triggerWebRequest() {
+      const clientEl = document.getElementById('webClientStatus');
+      const serverEl = document.getElementById('webServerStatus');
+
+      if (webAnimTimer) clearTimeout(webAnimTimer);
+
+      clientEl.textContent = 'URL → IP සොයමින්...';
+      serverEl.textContent = 'ඉල්ලීම බලාපොරොත්තුවෙන්...';
+
+      webAnimTimer = setTimeout(() => {
+        clientEl.textContent = 'GET ඉල්ලීම යැව්වා';
+        serverEl.textContent = 'index.html සකසමින්...';
+
+        webAnimTimer = setTimeout(() => {
+          clientEl.textContent = 'HTML පිටුව ලැබුණි ✓';
+          serverEl.textContent = '200 OK ප්‍රතිචාරය යැව්වා';
+        }, 850);
+      }, 650);
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. QUICK ORIENTATION QUIZ (8 QUESTIONS IN SINHALA)
+    // -----------------------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        unitRef: '10 ශ්‍රේණිය • නිපුණතාව 1',
+        q: 'අමු දත්ත (Data) සැකසීමෙන් (Processing) පසු ලැබෙන අර්ථවත් ප්‍රතිඵලය හඳුන්වන්නේ කුමන නමකින්ද?',
+        options: ['තොරතුරු (Information)', 'දෘඪාංග (Hardware)', 'ප්‍රොටෝකෝලය (Protocol)', 'අරාව (Array)'],
+        correct: 0,
+        explanation: 'ආදානය කරන ලද අමු දත්ත (Data) සැකසීමට ලක් වූ විට තීරණ ගැනීමට උපකාරී වන අර්ථවත් තොරතුරු (Information) බවට පත්වේ.'
+      },
+      {
+        id: 2,
+        unitRef: '10 ශ්‍රේණිය • නිපුණතාව 2',
+        q: 'පරිගණක ජාලයක දත්ත පැකට් නිවැරදි මාර්ගය ඔස්සේ වෙනත් ජාල වෙත යොමු කිරීමට ප්‍රධාන වශයෙන් භාවිත වන උපාංගය කුමක්ද?',
+        options: ['Router', 'Webcam', 'Plotter', 'Scanner'],
+        correct: 0,
+        explanation: 'Router උපාංගය ජාල අතර දත්ත ගමන් කරවීමේ මාර්ග (routing) තීරණය කරයි. Webcam/Scanner යනු ආදාන උපාංග වන අතර Plotter ප්‍රතිදාන උපාංගයකි.'
+      },
+      {
+        id: 3,
+        unitRef: '10 ශ්‍රේණිය • නිපුණතාව 3',
+        q: 'ASCII කේතනයේදී දශම 65 මඟින් නිරූපණය වන ඉංග්‍රීසි අක්ෂරය කුමක්ද?',
+        options: ["'A'", "'Z'", "'a'", "'0'"],
+        correct: 0,
+        explanation: "ASCII කේතනයේදී 65 යනු විශාල ඉංග්‍රීසි 'A' අක්ෂරයයි (ද්වීමය 01000001)."
+      },
+      {
+        id: 4,
+        unitRef: '10 ශ්‍රේණිය • නිපුණතාව 4',
+        q: 'AND තාර්කික ද්වාරයක ආදාන A = 1 සහ B = 0 නම්, ප්‍රතිදානය (Q) කුමක් වේද?',
+        options: ['0', '1', 'A + B', 'Undefined'],
+        correct: 0,
+        explanation: 'AND ද්වාරයක ප්‍රතිදානය 1 වීමට සියලුම ආදාන 1 විය යුතුය. මෙහි B = 0 බැවින් Q = 0 වේ.'
+      },
+      {
+        id: 5,
+        unitRef: '10 ශ්‍රේණිය • නිපුණතාව 7 & 9',
+        q: 'පැතුරුම්පතක (Spreadsheet) සංඛ්‍යා සමූහයක මධ්‍යන්‍යය (සාමාන්‍යය) සෙවීමට භාවිත කරන ශ්‍රිතය (Function) කුමක්ද?',
+        options: ['AVERAGE', 'COUNT', 'MAX', 'PRIMARY'],
+        correct: 0,
+        explanation: 'AVERAGE ශ්‍රිතය මඟින් තෝරාගත් කොටුවල අගයන්ගේ සාමාන්‍යය (මධ්‍යන්‍යය) ගණනය කරයි.'
+      },
+      {
+        id: 6,
+        unitRef: '11 ශ්‍රේණිය • නිපුණතාව 10',
+        q: '11 ශ්‍රේණියේ ක්‍රමලේඛ නිර්මාණයේදී කේතකරණයට පෙර තාර්කික පියවර පැහැදිලිව දැක්වීමට භාවිත කරන මෙවලම් මොනවාද?',
+        options: ['ගලන සටහන් (Flowcharts) සහ ව්‍යාජ කේත (Pseudo code)', 'MS Paint සහ Speaker', 'RJ45 සහ HDMI', 'UPS සහ Lightning Arrestor'],
+        correct: 0,
+        explanation: 'ගලන සටහන් සහ ව්‍යාජ කේත මඟින් ගැටලුව විසඳීමේ තාර්කික පියවර පැහැදිලිව සැලසුම් කළ හැක.'
+      },
+      {
+        id: 7,
+        unitRef: '11 ශ්‍රේණිය • නිපුණතාව 12 & 14',
+        q: 'IPv4 ලිපිනයක සමන්විත වන අෂ්ටක (Octets) ගණන කීයද සහ එක් අෂ්ටකයක අගය පරාසය කුමක්ද?',
+        options: ['අෂ්ටක 4ක් (එක් එක් අගය 0 – 255)', 'අෂ්ටක 2ක් (එක් එක් අගය 1 – 100)', 'අෂ්ටක 6ක් (Hex පමණි)', 'අෂ්ටක 8ක් (0 – 9 පමණි)'],
+        correct: 0,
+        explanation: 'IPv4 ලිපිනයක බිටු 8 බැගින් වූ අෂ්ටක (octets) 4ක් ඇති අතර, එක් එක් අෂ්ටකයක අගය 0 සිට 255 දක්වා පරාසයක පවතී.'
+      },
+      {
+        id: 8,
+        unitRef: '11 ශ්‍රේණිය • නිපුණතාව 15',
+        q: 'බල සැපයුමේ ක්ෂණික වෝල්ටීයතා ඉහළ යාම්වලින් පරිගණක ආරක්ෂා කිරීමට සහ විදුලිය විසන්ධි වූ විට තාවකාලික බලය සැපයීමට භාවිත කරන්නේ කුමක්ද?',
+        options: ['UPS (Uninterruptible Power Supply)', 'Trojan Horse', 'Digital Divide', 'Lossy Compression'],
+        correct: 0,
+        explanation: 'UPS යනු භෞතික ආරක්ෂණ උපාංගයකි; එය විදුලි බලය ඇණහිටි විට පරිගණකය ක්‍රියාත්මකව තබා ගැනීමට හා ආරක්ෂා කිරීමට උපකාරී වේ.'
+      }
+    ];
+
+    let userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+        const picked = userAnswers[item.id];
+        const hasPicked = picked !== undefined;
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let btnCls = 'w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ';
+          if (!hasPicked) {
+            btnCls += 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800';
+          } else if (oIdx === item.correct) {
+            btnCls += 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+          } else if (oIdx === picked) {
+            btnCls += 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
+          } else {
+            btnCls += 'bg-white border-slate-200 text-slate-400';
+          }
+
+          return `
+            <button type="button" onclick="answerQuiz(${item.id}, ${oIdx})" class="${btnCls}">
+              <span class="font-mono mr-2">${String.fromCharCode(65 + oIdx)}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasPicked) {
+          const isRight = picked === item.correct;
+          feedbackHtml = `
+            <div class="mt-3 p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed ${
+              isRight ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-amber-50/90 border-amber-200 text-slate-800'
+            }">
+              <div class="font-extrabold mb-1">${isRight ? '✓ නිවැරදියි!' : '✕ තව ටිකක් බලමු — නිවැරදි පිළිතුර: ' + item.options[item.correct]}</div>
+              <div>${item.explanation}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg">${item.unitRef}</span>
+              <span class="text-xs font-mono text-slate-400">ප්‍රශ්නය ${idx + 1} / ${QUIZ_QUESTIONS.length}</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3.5">${item.q}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScoreBadges();
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      userAnswers[qId] = optionIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScoreBadges() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (userAnswers[q.id] === q.correct) score++;
+      });
+      const label = `${score}/${QUIZ_QUESTIONS.length}`;
+      const formatted = `${score} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('navQuizScore').textContent = label;
+      document.getElementById('mobileQuizBadge').textContent = label;
+      document.getElementById('quizScoreSummary').textContent = formatted;
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      renderQuiz();
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. INITIALIZATION ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUnitCards();
+      switchTab('why-ict');
+      toggleAimMode('national');
+      setIpoScenario('marks');
+      updateNumberLab(65);
+      selectGate('AND');
+      resetAlgoRunner();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

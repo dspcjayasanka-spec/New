@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 ශ්‍රේණිය ICT - 1 වන ඒකකය: තොරතුරු හා සන්නිවේදන තාක්ෂණය</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Sinhala"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        teal: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        /* Custom animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+        }
+        .animate-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Flip card styles for Quality Information */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-teal-600 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-laptop-code text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">10 ශ්‍රේණිය ICT</span>
+                            <span class="hidden sm:inline-block text-xs text-slate-500 font-medium">NIE විෂය නිර්දේශය</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">1. තොරතුරු හා සන්නිවේදන තාක්ෂණය</h1>
+                    </div>
+                </div>
+
+                <!-- Overall Lesson Progress Indicator -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex flex-col items-end">
+                        <span class="text-xs font-semibold text-slate-600">පාඩම් ප්‍රගතිය (Progress)</span>
+                        <div class="w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-brand-600 to-teal-500 transition-all duration-500" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <span id="global-progress-text" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-brand-700 border border-slate-200">20%</span>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Module Navigation Tabs (Desktop) -->
+        <nav class="hidden lg:block bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex space-x-2 py-2 overflow-x-auto" id="desktop-nav">
+                    <button onclick="switchModule(0)" data-mod="0" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm">
+                        <i class="fa-solid fa-compass"></i> හැඳින්වීම (Overview)
+                    </button>
+                    <button onclick="switchModule(1)" data-mod="1" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-white hover:text-brand-600">
+                        <i class="fa-solid fa-database"></i> 1. දත්ත සහ තොරතුරු (1.2)
+                    </button>
+                    <button onclick="switchModule(2)" data-mod="2" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-white hover:text-brand-600">
+                        <i class="fa-solid fa-globe"></i> 2. ICT යෙදවුම් හා බලපෑම් (1.1)
+                    </button>
+                    <button onclick="switchModule(3)" data-mod="3" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-white hover:text-brand-600">
+                        <i class="fa-solid fa-microchip"></i> 3. පරිගණක පරිණාමය (1.3)
+                    </button>
+                    <button onclick="switchModule(4)" data-mod="4" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-white hover:text-brand-600">
+                        <i class="fa-solid fa-trophy"></i> 4. අන්තර්ක්‍රියාකාරී ඇගයීම
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1.5 shadow-lg">
+            <button onclick="switchModule(0); toggleMobileNav()" data-mod="0" class="mobile-tab w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-50 text-brand-700">
+                <i class="fa-solid fa-compass w-5"></i> පාඩම් හැඳින්වීම (Overview)
+            </button>
+            <button onclick="switchModule(1); toggleMobileNav()" data-mod="1" class="mobile-tab w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                <i class="fa-solid fa-database w-5"></i> කොටස 1: දත්ත, තොරතුරු සහ පද්ධති (1.2)
+            </button>
+            <button onclick="switchModule(2); toggleMobileNav()" data-mod="2" class="mobile-tab w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                <i class="fa-solid fa-globe w-5"></i> කොටස 2: ICT යෙදවුම් සහ අනිසි ප්‍රතිඵල (1.1)
+            </button>
+            <button onclick="switchModule(3); toggleMobileNav()" data-mod="3" class="mobile-tab w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                <i class="fa-solid fa-microchip w-5"></i> කොටස 3: පරිගණකයේ පරිණාමය (1.3)
+            </button>
+            <button onclick="switchModule(4); toggleMobileNav()" data-mod="4" class="mobile-tab w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                <i class="fa-solid fa-trophy w-5"></i> අන්තර්ක්‍රියාකාරී ඇගයීම (Quiz & Games)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 0: OVERVIEW & LEARNING OUTCOMES -->
+        <!-- ===================================================================== -->
+        <section id="module-0" class="lesson-module fade-in space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-700 to-teal-700 text-white p-6 sm:p-10 shadow-xl">
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium border border-white/20">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>10 ශ්‍රේණිය - තොරතුරු හා සන්නිවේදන තාක්ෂණය (1 වන පරිච්ඡේදය)</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        තොරතුරු ලෝකයෙහි පරිගණකයේ ස්ථානය
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+                        ජාතික අධ්‍යාපන ආයතනයේ (NIE) 10 ශ්‍රේණිය ICT ගුරු මාර්ගෝපදේශයට සහ පෙළපොතට අනුකූලව සකස් කරන ලද අන්තර්ක්‍රියාකාරී (Interactive) ඉගෙනුම් පාඩමට සාදරයෙන් පිළිගනිමු!
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchModule(1)" class="px-6 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm sm:text-base shadow-lg hover:bg-brand-50 transition flex items-center gap-2">
+                            <span>පාඩම ආරම්භ කරන්න</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="switchModule(4)" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base border border-white/25 transition flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>දැනුම පරීක්ෂා කරන්න</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative background icon -->
+                <i class="fa-solid fa-microchip hidden md:block absolute -right-8 -bottom-10 text-[240px] text-white/10 rotate-12 pointer-events-none"></i>
+            </div>
+
+            <!-- Competency Overview Cards (NIE Teacher's Guide) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">නිපුණතාව 1.0 (Competency 1.0)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-1">තොරතුරු හා සන්නිවේදන තාක්ෂණය සහ එහි සමාජීය බලපෑම් ගවේෂණය කරයි.</h3>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold self-start sm:self-center">
+                        <i class="fa-regular fa-clock"></i> මුළු කාලච්ඡේද: 07
+                    </span>
+                </div>
+
+                <!-- 3 Competency Levels Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- CL 1.1 -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-brand-400 transition flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-bold">නිපුණතා මට්ටම 1.1</span>
+                                <span class="text-xs font-semibold text-slate-500">කාලච්ඡේද 03</span>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-base">විවිධ ක්ෂේත්‍රයන්හි ICT යෙදවුම් සහ අනිසි ප්‍රතිඵල විමර්ශනය</h4>
+                            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                                <li>ඉ-රාජ්‍ය, අධ්‍යාපන, සෞඛ්‍ය, කෘෂිකර්ම, ව්‍යාපාර ආදී ක්ෂේත්‍ර</li>
+                                <li>ICT භාවිතය නිසා ඇතිවන අනිසි ප්‍රතිඵල (Demerits)</li>
+                            </ul>
+                        </div>
+                        <button onclick="switchModule(2)" class="mt-4 w-full py-2 rounded-xl bg-white border border-slate-200 text-teal-700 font-semibold text-xs hover:bg-teal-50 transition">
+                            කොටස 2 වෙත යන්න <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- CL 1.2 -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-brand-400 transition flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-800 text-xs font-bold">නිපුණතා මට්ටම 1.2</span>
+                                <span class="text-xs font-semibold text-slate-500">කාලච්ඡේද 02</span>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-base">දත්ත (Data) සහ තොරතුරු (Information) සංසන්දනය</h4>
+                            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                                <li>දත්ත සහ තොරතුරු අතර වෙනස හඳුනා ගැනීම</li>
+                                <li>ආදාන - සැකසීම - ප්‍රතිදාන (IPO) ආකෘතිය</li>
+                                <li>ගුණාත්මක තොරතුරක ලක්ෂණ</li>
+                            </ul>
+                        </div>
+                        <button onclick="switchModule(1)" class="mt-4 w-full py-2 rounded-xl bg-white border border-slate-200 text-brand-700 font-semibold text-xs hover:bg-brand-50 transition">
+                            කොටස 1 වෙත යන්න <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- CL 1.3 -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-brand-400 transition flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">නිපුණතා මට්ටම 1.3</span>
+                                <span class="text-xs font-semibold text-slate-500">කාලච්ඡේද 02</span>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-base">පරිගණකයේ පරිණාමය (Evolution of Computers) විමර්ශනය</h4>
+                            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                                <li>පූර්ව යාන්ත්‍රික හා යාන්ත්‍රික යුගයේ සොයාගැනීම්</li>
+                                <li>පරිගණක පරම්පරා 5 සහ භාවිත තාක්ෂණයන්</li>
+                            </ul>
+                        </div>
+                        <button onclick="switchModule(3)" class="mt-4 w-full py-2 rounded-xl bg-white border border-slate-200 text-purple-700 font-semibold text-xs hover:bg-purple-50 transition">
+                            කොටස 3 වෙත යන්න <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 1: DATA, INFORMATION & SYSTEMS (CL 1.2) -->
+        <!-- ===================================================================== -->
+        <section id="module-1" class="lesson-module hidden fade-in space-y-8">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">නිපුණතා මට්ටම 1.2</span>
+                    <span class="text-xs text-slate-500">පෙළපොත: පිටු 25 - 30</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">කොටස 1: දත්ත (Data), තොරතුරු (Information) සහ තොරතුරු පද්ධති</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    පරිගණකයක් ප්‍රධාන වශයෙන් සිදු කරන්නේ <strong>දත්ත (Data)</strong> ලබාගෙන, ඒවා <strong>සකස් කර (Process)</strong> අර්ථවත් <strong>තොරතුරු (Information)</strong> බවට පත් කිරීමයි.
+                </p>
+
+                <!-- Side-by-Side Comparison -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-5 space-y-2">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-lg">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                            <h3>දත්ත (Data) යනු කුමක්ද?</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            සකස් නොකළ, සංවිධානය නොකළ, තනි තනිව ගත් විට නිශ්චිත අර්ථයක් ලබා නොදෙන කරුණු, සංඛ්‍යා, අකුරු, රූප හෝ ශබ්ද <strong>දත්ත (Data)</strong> ලෙස හැඳින්වේ.
+                        </p>
+                        <div class="bg-white/80 rounded-xl p-3 text-xs text-slate-600 border border-amber-200/70">
+                            <strong>උදාහරණ:</strong> <code>78, 90, 79, 80, 95</code> හෝ <code>742771237V</code>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-5 space-y-2">
+                        <div class="flex items-center gap-2 text-emerald-800 font-bold text-lg">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <h3>තොරතුරු (Information) යනු කුමක්ද?</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            තීරණ ගැනීමට හැකි වන පරිදි අර්ථවත් ලෙස සකස් කරන ලද, සංවිධානය කරන ලද දත්ත <strong>තොරතුරු (Information)</strong> ලෙස හැඳින්වේ.
+                        </p>
+                        <div class="bg-white/80 rounded-xl p-3 text-xs text-slate-600 border border-emerald-200/70">
+                            <strong>උදාහරණ:</strong> ශිෂ්‍යයාගේ මුළු ලකුණු = 422, සාමාන්‍යය = 84.4, පන්තියේ 1 වන ස්ථානය.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab 1: Data -> Information Transformer -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-brand-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> අන්තර්ක්‍රියාකාරී ක්‍රියාකාරකම 1</span>
+                        <h3 class="text-xl font-bold text-slate-900">දත්ත (Data) තොරතුරු (Information) බවට පත් කරමු</h3>
+                    </div>
+                    <!-- Dataset Selector -->
+                    <div class="flex gap-2 bg-slate-100 p-1 rounded-xl self-start">
+                        <button onclick="selectTransformerDataset('marks')" id="btn-ds-marks" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition">
+                            විභාග ලකුණු (Marks)
+                        </button>
+                        <button onclick="selectTransformerDataset('nic')" id="btn-ds-nic" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                            හැඳුනුම්පත් අංකය (NIC)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Transformer Visual Pipeline -->
+                <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <!-- Raw Data Box -->
+                    <div class="lg:col-span-4 bg-white p-5 rounded-xl border-2 border-dashed border-amber-400 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-800">1. අමු දත්ත (Raw Data)</span>
+                            <i class="fa-solid fa-file-csv text-amber-500"></i>
+                        </div>
+                        <div id="raw-data-display" class="text-sm font-mono bg-slate-900 text-amber-300 p-3.5 rounded-lg leading-relaxed">
+                            <!-- Populated by JS -->
+                        </div>
+                        <p id="raw-data-hint" class="text-xs text-slate-500">මෙම සංඛ්‍යා පමණක් දෙස බැලීමෙන් ශිෂ්‍යයාගේ සමස්ත දක්ෂතාව ගැන තීරණයක් ගත නොහැක.</p>
+                    </div>
+
+                    <!-- Process Button / Gear -->
+                    <div class="lg:col-span-3 flex flex-col items-center justify-center py-2 space-y-2">
+                        <button onclick="runDataTransformation()" id="transform-btn" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg animate-glow transition transform active:scale-95 flex items-center gap-2">
+                            <i id="transform-icon" class="fa-solid fa-gear"></i>
+                            <span>සකස් කරන්න (Process)</span>
+                        </button>
+                        <span class="text-[11px] text-slate-500 text-center">ගණනය කිරීම, වර්ග කිරීම හා විශ්ලේෂණය</span>
+                    </div>
+
+                    <!-- Processed Information Box -->
+                    <div class="lg:col-span-4 bg-white p-5 rounded-xl border-2 border-emerald-400 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800">2. තොරතුරු (Information)</span>
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        </div>
+                        <div id="processed-info-display" class="text-sm bg-emerald-50/70 text-slate-800 p-3.5 rounded-lg border border-emerald-200 min-h-[105px] flex items-center justify-center text-center">
+                            <span class="text-xs text-slate-400 italic">"සකස් කරන්න" බොත්තම ඔබා තොරතුරු ලබා ගන්න...</span>
+                        </div>
+                        <p id="processed-info-hint" class="text-xs text-emerald-700 font-medium hidden">දැන් මෙම තොරතුරු ඇසුරින් නිවැරදි තීරණ ගත හැකිය!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab 2: IPO (Input - Process - Output) Simulator -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600"><i class="fa-solid fa-diagram-project mr-1"></i> අන්තර්ක්‍රියාකාරී ක්‍රියාකාරකම 2</span>
+                    <h3 class="text-xl font-bold text-slate-900">තොරතුරු පද්ධතියක ආකෘතිය (Input - Process - Output Model)</h3>
+                    <p class="text-sm text-slate-600 mt-1">පෙළපොතෙහි සඳහන් සැබෑ ලෝකයේ පද්ධති 4ක් තෝරාගෙන ඒවායේ ආදාන, සැකසීම් සහ ප්‍රතිදාන ක්‍රියාත්මක වන ආකාරය අත්හදා බලන්න.</p>
+                </div>
+
+                <!-- System Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button onclick="selectIPOSystem('atm')" id="ipo-tab-atm" class="ipo-tab p-3 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-credit-card text-lg"></i>
+                        <span>ATM යන්ත්‍රය</span>
+                    </button>
+                    <button onclick="selectIPOSystem('fingerprint')" id="ipo-tab-fingerprint" class="ipo-tab p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-fingerprint text-lg"></i>
+                        <span>ඇඟිලි සලකුණු යන්ත්‍රය</span>
+                    </button>
+                    <button onclick="selectIPOSystem('qr')" id="ipo-tab-qr" class="ipo-tab p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-qrcode text-lg"></i>
+                        <span>QR කේත ස්කෑනරය</span>
+                    </button>
+                    <button onclick="selectIPOSystem('market')" id="ipo-tab-market" class="ipo-tab p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                        <span>වෙළඳපොළ මිල පද්ධතිය</span>
+                    </button>
+                </div>
+
+                <!-- IPO Visual Simulator Stage -->
+                <div class="bg-slate-900 text-white rounded-2xl p-6 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700 pb-4">
+                        <div>
+                            <h4 id="ipo-title" class="text-lg font-bold text-teal-400">ස්වයංක්‍රීය ටෙලර් යන්ත්‍රය (ATM Machine)</h4>
+                            <p id="ipo-desc" class="text-xs text-slate-400">බැංකු ගිණුමකින් මුදල් ලබා ගැනීමේ ක්‍රියාවලිය</p>
+                        </div>
+                        <button onclick="simulateIPO()" id="ipo-run-btn" class="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-2 self-start sm:self-center shadow-lg">
+                            <i class="fa-solid fa-play"></i>
+                            <span>ආදානය ලබා දෙන්න (Simulate)</span>
+                        </button>
+                    </div>
+
+                    <!-- 3-Stage Flow -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        <!-- INPUT -->
+                        <div id="ipo-box-input" class="rounded-xl bg-slate-800 border-2 border-slate-700 p-4 transition-all duration-300">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">1. ආදානය (Input)</span>
+                                <i class="fa-solid fa-right-to-bracket text-sky-400"></i>
+                            </div>
+                            <p id="ipo-input-text" class="text-sm text-slate-200 leading-relaxed"></p>
+                        </div>
+
+                        <!-- PROCESS -->
+                        <div id="ipo-box-process" class="rounded-xl bg-slate-800 border-2 border-slate-700 p-4 transition-all duration-300">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">2. සැකසීම (Process)</span>
+                                <i id="ipo-gear-icon" class="fa-solid fa-microchip text-amber-400"></i>
+                            </div>
+                            <p id="ipo-process-text" class="text-sm text-slate-200 leading-relaxed"></p>
+                        </div>
+
+                        <!-- OUTPUT -->
+                        <div id="ipo-box-output" class="rounded-xl bg-slate-800 border-2 border-slate-700 p-4 transition-all duration-300">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">3. ප්‍රතිදානය (Output)</span>
+                                <i class="fa-solid fa-right-from-bracket text-emerald-400"></i>
+                            </div>
+                            <p id="ipo-output-text" class="text-sm text-slate-200 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Feedback / Storage Note -->
+                    <div class="bg-slate-800/60 rounded-xl p-3.5 border border-slate-700/80 flex items-center gap-3 text-xs text-slate-300">
+                        <i class="fa-solid fa-hard-drive text-brand-400 text-base"></i>
+                        <span id="ipo-storage-text"><strong>ආචයනය (Storage):</strong> ගනුදෙනුවෙන් පසු නව ගිණුම් ශේෂය බැංකු දත්ත ගබඩාවේ (Database) යාවත්කාලීන වේ.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Characteristics of Quality Information (Flip Cards) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">ගුණාත්මක තොරතුරු (Quality Information)</span>
+                    <h3 class="text-xl font-bold text-slate-900">ගුණාත්මක තොරතුරක තිබිය යුතු ලක්ෂණ 5</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">සෑම කාඩ්පතක් මතම ක්ලික් (Click/Tap) කර පෙළපොතේ උදාහරණය බලන්න.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Card 1: Relevance -->
+                    <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-gradient-to-br from-blue-50 to-indigo-100 border border-indigo-200 p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base">1. අදාළ බව</h4>
+                                <span class="text-xs font-semibold text-indigo-700 mt-0.5">(Relevance)</span>
+                                <span class="mt-3 text-[11px] text-slate-500"><i class="fa-solid fa-rotate mr-1"></i>උදාහරණය බලන්න</span>
+                            </div>
+                            <div class="flip-card-back bg-indigo-700 text-white p-4 flex flex-col justify-center text-center shadow-md">
+                                <h5 class="font-bold text-xs uppercase tracking-wider text-indigo-200 mb-1.5">අදාළ බව (Relevance)</h5>
+                                <p class="text-xs leading-relaxed">අවශ්‍ය කාර්යයට පමණක් ගැළපෙන තොරතුරු විය යුතුය. උදා: සා.පෙළ විභාගයට පෙනී සිටින සිසුවෙකුට විශ්වවිද්‍යාල ප්‍රවේශ තොරතුරු ඒ මොහොතේ අදාළ නොවේ.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Completeness -->
+                    <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-gradient-to-br from-teal-50 to-emerald-100 border border-emerald-200 p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                                <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-puzzle-piece"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base">2. අංග සම්පූර්ණ බව</h4>
+                                <span class="text-xs font-semibold text-emerald-700 mt-0.5">(Completeness)</span>
+                                <span class="mt-3 text-[11px] text-slate-500"><i class="fa-solid fa-rotate mr-1"></i>උදාහරණය බලන්න</span>
+                            </div>
+                            <div class="flip-card-back bg-emerald-700 text-white p-4 flex flex-col justify-center text-center shadow-md">
+                                <h5 class="font-bold text-xs uppercase tracking-wider text-emerald-200 mb-1.5">අංග සම්පූර්ණ බව</h5>
+                                <p class="text-xs leading-relaxed">තීරණ ගැනීමට අවශ්‍ය සියලුම කරුණු ඇතුළත් විය යුතුය. අසම්පූර්ණ තොරතුරු මත වැරදි තීරණ ගැනීමට සිදු වේ.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Accuracy -->
+                    <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-gradient-to-br from-amber-50 to-orange-100 border border-amber-200 p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                                <div class="w-12 h-12 rounded-full bg-amber-600 text-white flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-check-double"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base">3. නිරවද්‍යතාව</h4>
+                                <span class="text-xs font-semibold text-amber-700 mt-0.5">(Accuracy)</span>
+                                <span class="mt-3 text-[11px] text-slate-500"><i class="fa-solid fa-rotate mr-1"></i>උදාහරණය බලන්න</span>
+                            </div>
+                            <div class="flip-card-back bg-amber-700 text-white p-4 flex flex-col justify-center text-center shadow-md">
+                                <h5 class="font-bold text-xs uppercase tracking-wider text-amber-200 mb-1.5">නිරවද්‍යතාව (Accuracy)</h5>
+                                <p class="text-xs leading-relaxed">දෝෂවලින් තොර නිවැරදි තොරතුරු විය යුතුය. වැරදි දත්ත ඇතුළත් කළහොත් වැරදි ප්‍රතිදාන ලැබේ (GIGO - Garbage In Garbage Out).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Timeliness -->
+                    <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-gradient-to-br from-rose-50 to-pink-100 border border-rose-200 p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                                <div class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-stopwatch"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base">4. කාලීන බව</h4>
+                                <span class="text-xs font-semibold text-rose-700 mt-0.5">(Timeliness)</span>
+                                <span class="mt-3 text-[11px] text-slate-500"><i class="fa-solid fa-rotate mr-1"></i>උදාහරණය බලන්න</span>
+                            </div>
+                            <div class="flip-card-back bg-rose-700 text-white p-4 flex flex-col justify-center text-center shadow-md">
+                                <h5 class="font-bold text-xs uppercase tracking-wider text-rose-200 mb-1.5">කාලීන බව (Timeliness)</h5>
+                                <p class="text-xs leading-relaxed">අවශ්‍ය වේලාවට තොරතුරු ලැබිය යුතුය. උදා: සුනාමි හෝ කාලගුණ අනතුරු ඇඟවීම් ව්‍යසනය සිදු වූ පසු ලැබීමෙන් පලක් නැත.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Cost-effectiveness -->
+                    <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-gradient-to-br from-purple-50 to-violet-100 border border-purple-200 p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                                <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-coins"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base">5. පිරිවැය අවම වීම</h4>
+                                <span class="text-xs font-semibold text-purple-700 mt-0.5">(Cost-effectiveness)</span>
+                                <span class="mt-3 text-[11px] text-slate-500"><i class="fa-solid fa-rotate mr-1"></i>උදාහරණය බලන්න</span>
+                            </div>
+                            <div class="flip-card-back bg-purple-700 text-white p-4 flex flex-col justify-center text-center shadow-md">
+                                <h5 class="font-bold text-xs uppercase tracking-wider text-purple-200 mb-1.5">පිරිවැය අවම වීම</h5>
+                                <p class="text-xs leading-relaxed">තොරතුරු රැස් කිරීමට වැය වන මුදල, එම තොරතුරුවලින් ලැබෙන ප්‍රතිලාභයට වඩා අඩු විය යුතුය.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Module CTA -->
+            <div class="flex justify-end">
+                <button onclick="switchModule(2)" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                    <span>ඊළඟ කොටස: ICT යෙදවුම් සහ අනිසි ප්‍රතිඵල</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 2: ICT APPLICATIONS & DEMERITS (CL 1.1) -->
+        <!-- ===================================================================== -->
+        <section id="module-2" class="lesson-module hidden fade-in space-y-8">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">නිපුණතා මට්ටම 1.1</span>
+                    <span class="text-xs text-slate-500">පෙළපොත: පිටු 01 - 24</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">කොටස 2: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ යෙදවුම් (Applications of ICT)</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    වර්තමානයේ සමාජයේ සෑම ක්ෂේත්‍රයකම කාර්යක්ෂමතාව සහ ඵලදායිතාව ඉහළ නැංවීම සඳහා ICT භාවිත වේ. පහත ක්ෂේත්‍ර තෝරා ගවේෂණය කරන්න.
+                </p>
+
+                <!-- Interactive Sector Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-6" id="sector-buttons">
+                    <button onclick="selectSector('egov')" data-sector="egov" class="sector-btn p-3 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-800 font-bold text-xs flex flex-col items-center gap-2 text-center transition">
+                        <i class="fa-solid fa-landmark text-xl text-brand-600"></i>
+                        <span>ඉ-රාජ්‍ය (e-Government)</span>
+                    </button>
+                    <button onclick="selectSector('edu')" data-sector="edu" class="sector-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-center transition">
+                        <i class="fa-solid fa-graduation-cap text-xl text-teal-600"></i>
+                        <span>අධ්‍යාපනය (Education)</span>
+                    </button>
+                    <button onclick="selectSector('health')" data-sector="health" class="sector-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-center transition">
+                        <i class="fa-solid fa-heart-pulse text-xl text-rose-600"></i>
+                        <span>සෞඛ්‍යය (Health)</span>
+                    </button>
+                    <button onclick="selectSector('agri')" data-sector="agri" class="sector-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-center transition">
+                        <i class="fa-solid fa-seedling text-xl text-emerald-600"></i>
+                        <span>කෘෂි / සත්ත්ව / ධීවර</span>
+                    </button>
+                    <button onclick="selectSector('business')" data-sector="business" class="sector-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-center transition">
+                        <i class="fa-solid fa-industry text-xl text-amber-600"></i>
+                        <span>කර්මාන්ත හා ව්‍යාපාර</span>
+                    </button>
+                    <button onclick="selectSector('other')" data-sector="other" class="sector-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-center transition">
+                        <i class="fa-solid fa-traffic-light text-xl text-purple-600"></i>
+                        <span>ගමනාගමන / ආරක්ෂා / පරිසර</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Sector Display Area -->
+                <div id="sector-content-area" class="mt-6 bg-slate-50 rounded-2xl p-6 border border-slate-200 fade-in">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Negative Impacts / Demerits of ICT -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-rose-200 shadow-sm space-y-5">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0 mt-0.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">නිපුණතා මට්ටම 1.1 - අනිසි ප්‍රතිඵල</span>
+                        <h3 class="text-xl font-bold text-slate-900">තොරතුරු හා සන්නිවේදන තාක්ෂණයේ අනිසි ප්‍රතිඵල (Demerits of ICT)</h3>
+                        <p class="text-sm text-slate-600 mt-1">ICT අනිසි ලෙස හෝ අධික ලෙස භාවිත කිරීම නිසා පුද්ගලයන්ට හා සමාජයට ඇතිවන අහිතකර බලපෑම්:</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad"></i> 1. ඇබ්බැහිවීම (Addiction)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">පරිගණක ක්‍රීඩා, සමාජ මාධ්‍ය සහ අන්තර්ජාලයට අධික ලෙස ඇබ්බැහි වීම නිසා අධ්‍යාපන කටයුතු අඩාල වීම.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-user-injured"></i> 2. සෞඛ්‍ය ගැටලු (Health Issues)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">දිගු වේලාවක් පරිගණකය භාවිතය නිසා ඇස් පෙනීම දුර්වල වීම (CVS), කොන්දේ හා බෙල්ලේ වේදනා (RSI) සහ ස්ථුලභාවය (Obesity).</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-virus"></i> 3. පරිගණක වෛරස (Malware)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Virus, Worm, Trojan Horse වැනි අනිෂ්ට මෘදුකාංග මගින් පරිගණක පද්ධති සහ වටිනා දත්ත විනාශ වීම.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-user-secret"></i> 4. පෞද්ගලිකත්වයට හානි
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">සමාජ ජාල මගින් පෞද්ගලික තොරතුරු, ඡායාරූප අනවසරයෙන් ලබාගෙන අපහසුතාවට පත් කිරීම (Privacy Violation & Cyberbullying).</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-copyright"></i> 5. බුද්ධිමය දේපළ සොරා ගැනීම
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">අන් අයගේ මෘදුකාංග, නිර්මාණ සහ තොරතුරු අවසරයකින් තොරව පිටපත් කිරීම (Software Piracy & Plagiarism).</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i> 6. සමාජ හුදෙකලා බව
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">පවුලේ සාමාජිකයන් සහ මිතුරන් සමඟ සජීවී සබඳතා අඩු වී හුදෙකලා වීම (Social Isolation).</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-dumpster-fire"></i> 7. ඉ-අපද්‍රව්‍ය (e-Waste)
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ඉවතලන පරිගණක හා ඉලෙක්ට්‍රොනික උපාංග නිසා පරිසර දූෂණය ඉහළ යාම.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-1.5">
+                        <div class="font-bold text-rose-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation"></i> 8. අසත්‍ය තොරතුරු පැතිරීම
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">සමාජ මාධ්‍ය ඔස්සේ සාවද්‍ය පුවත් (Fake News) සමාජගත වීම.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Module CTA -->
+            <div class="flex justify-between">
+                <button onclick="switchModule(1)" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> <span>පෙර කොටස</span>
+                </button>
+                <button onclick="switchModule(3)" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                    <span>ඊළඟ කොටස: පරිගණකයේ පරිණාමය</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 3: EVOLUTION OF COMPUTERS (CL 1.3) -->
+        <!-- ===================================================================== -->
+        <section id="module-3" class="lesson-module hidden fade-in space-y-8">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">නිපුණතා මට්ටම 1.3</span>
+                    <span class="text-xs text-slate-500">පෙළපොත: පිටු 31 - 38</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">කොටස 3: පරිගණකයේ පරිණාමය (Evolution of Computers)</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    වසර 5000කට පෙර භාවිත කළ ඇබකසයේ සිට වර්තමාන කෘත්‍රිම බුද්ධි (AI) සහ ක්වොන්ටම් (Quantum) පරිගණක දක්වා පරිගණකයේ විකාශනය ගවේෂණය කරමු.
+                </p>
+            </div>
+
+            <!-- Part A: Pre-Mechanical & Mechanical Era Historical Timeline -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600">ඓතිහාසික සන්ධිස්ථාන (Historical Milestones)</span>
+                    <h3 class="text-xl font-bold text-slate-900">පූර්ව යාන්ත්‍රික හා යාන්ත්‍රික යුගයේ සොයාගැනීම්</h3>
+                    <p class="text-xs text-slate-500 mt-1">කාලරේඛාවේ එක් එක් සන්ධිස්ථානය මත ක්ලික් කර විස්තර බලන්න.</p>
+                </div>
+
+                <!-- Horizontal Scrollable Timeline Selector -->
+                <div class="flex gap-2 overflow-x-auto pb-2" id="timeline-selector">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Active Timeline Detail Card -->
+                <div id="timeline-detail-card" class="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Part B: Interactive 5 Generations of Computers Explorer -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-brand-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600"><i class="fa-solid fa-layer-group mr-1"></i> පරිගණක පරම්පරා 5 (5 Generations of Computers)</span>
+                        <h3 class="text-xl font-bold text-slate-900">පරිගණක පරම්පරා සංසන්දනාත්මක ගවේෂණය</h3>
+                    </div>
+                </div>
+
+                <!-- Generation Tabs -->
+                <div class="grid grid-cols-5 gap-2" id="gen-tabs">
+                    <button onclick="selectGeneration(1)" data-gen="1" class="gen-btn py-3 px-2 rounded-xl bg-brand-600 text-white font-bold text-xs sm:text-sm text-center shadow transition">
+                        1 වන පරම්පරාව<br><span class="text-[10px] font-normal opacity-90">1940 - 1956</span>
+                    </button>
+                    <button onclick="selectGeneration(2)" data-gen="2" class="gen-btn py-3 px-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm text-center transition">
+                        2 වන පරම්පරාව<br><span class="text-[10px] font-normal opacity-80">1956 - 1963</span>
+                    </button>
+                    <button onclick="selectGeneration(3)" data-gen="3" class="gen-btn py-3 px-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm text-center transition">
+                        3 වන පරම්පරාව<br><span class="text-[10px] font-normal opacity-80">1964 - 1975</span>
+                    </button>
+                    <button onclick="selectGeneration(4)" data-gen="4" class="gen-btn py-3 px-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm text-center transition">
+                        4 වන පරම්පරාව<br><span class="text-[10px] font-normal opacity-80">1975 - 1989</span>
+                    </button>
+                    <button onclick="selectGeneration(5)" data-gen="5" class="gen-btn py-3 px-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm text-center transition">
+                        5 වන පරම්පරාව<br><span class="text-[10px] font-normal opacity-80">1989 - අද දක්වා</span>
+                    </button>
+                </div>
+
+                <!-- Generation Details & Visual Meters -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <!-- Left: Technical Specifications -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div id="gen-icon-box" class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-xl shadow">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 id="gen-title" class="text-lg sm:text-xl font-bold text-slate-900">පළමු පරම්පරාව (First Generation: 1940 - 1956)</h4>
+                                <p id="gen-tech-badge" class="text-xs font-bold text-brand-700">ප්‍රධාන තාක්ෂණය: රික්ත නළ (Vacuum Tubes)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                <span class="font-bold text-slate-800 block mb-1"><i class="fa-solid fa-microchip text-brand-600 mr-1"></i> දෘඪාංග (Hardware):</span>
+                                <p id="gen-hardware" class="text-slate-600"></p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                <span class="font-bold text-slate-800 block mb-1"><i class="fa-solid fa-code text-teal-600 mr-1"></i> මෘදුකාංග (Software):</span>
+                                <p id="gen-software" class="text-slate-600"></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                            <span class="font-bold text-slate-800 text-xs sm:text-sm block"><i class="fa-solid fa-list-check text-purple-600 mr-1"></i> ප්‍රධාන ලක්ෂණ (Characteristics):</span>
+                            <ul id="gen-chars" class="text-xs sm:text-sm text-slate-600 list-disc list-inside space-y-1"></ul>
+                        </div>
+
+                        <div class="bg-brand-50 p-3.5 rounded-xl border border-brand-200 text-xs sm:text-sm">
+                            <strong class="text-brand-900">උදාහරණ පරිගණක (Examples):</strong>
+                            <span id="gen-examples" class="text-brand-800 font-semibold ml-1"></span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Evolution Trend Indicators (Teacher's Guide 1.3 Learning Outcome) -->
+                    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h5 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2">පරම්පරාවෙන් පරම්පරාවට සිදු වූ වෙනස්කම්</h5>
+                            <p class="text-[11px] text-slate-500 mt-1">ගුරු මාර්ගෝපදේශය 1.3 ට අනුව සාපේක්ෂ ප්‍රමාණයන් නිරීක්ෂණය කරන්න:</p>
+                        </div>
+
+                        <div class="space-y-3 text-xs">
+                            <!-- Decreasing Metrics -->
+                            <div>
+                                <div class="flex justify-between font-semibold text-rose-700 mb-1">
+                                    <span>ප්‍රමාණය (Physical Size)</span>
+                                    <span id="meter-size-label">ඉතා විශාලයි</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="meter-size" class="h-full bg-rose-500 transition-all duration-500" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-semibold text-amber-700 mb-1">
+                                    <span>විදුලි පරිභෝජනය සහ තාපය (Power & Heat)</span>
+                                    <span id="meter-heat-label">ඉතා අධිකයි</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="meter-heat" class="h-full bg-amber-500 transition-all duration-500" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Increasing Metrics -->
+                            <div>
+                                <div class="flex justify-between font-semibold text-emerald-700 mb-1">
+                                    <span>වේගය (Processing Speed)</span>
+                                    <span id="meter-speed-label">ඉතා අඩුයි</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="meter-speed" class="h-full bg-emerald-500 transition-all duration-500" style="width: 15%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-semibold text-brand-700 mb-1">
+                                    <span>ධාරිතාව සහ කාර්යක්ෂමතාව (Capacity & Efficiency)</span>
+                                    <span id="meter-cap-label">ඉතා අඩුයි</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="meter-cap" class="h-full bg-brand-600 transition-all duration-500" style="width: 15%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+                            <i class="fa-solid fa-circle-info text-brand-600 mr-1"></i>
+                            <strong>සාරාංශය:</strong> පරම්පරා 1 සිට 5 දක්වා පරිගණකයේ <strong>ප්‍රමාණය, මිල, විදුලි පරිභෝජනය</strong> අඩු වූ අතර <strong>වේගය, ධාරිතාව, නිරවද්‍යතාව</strong> ඉහළ ගියේය.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Module CTA -->
+            <div class="flex justify-between">
+                <button onclick="switchModule(2)" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> <span>පෙර කොටස</span>
+                </button>
+                <button onclick="switchModule(4)" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                    <span>අවසාන කොටස: අන්තර්ක්‍රියාකාරී ඇගයීම</span>
+                    <i class="fa-solid fa-trophy"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 4: INTERACTIVE ASSESSMENT & QUIZ -->
+        <!-- ===================================================================== -->
+        <section id="module-4" class="lesson-module hidden fade-in space-y-8">
+            <!-- Activity 1: Data vs. Information Classifier (Teacher's Guide 1.2) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600"><i class="fa-solid fa-puzzle-piece mr-1"></i> ක්‍රියාකාරකම 1 (නිපුණතා මට්ටම 1.2)</span>
+                        <h3 class="text-xl font-bold text-slate-900">දත්ත (Data) සහ තොරතුරු (Information) නිවැරදිව වර්ග කරන්න</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">පහත එක් එක් අයිතමය "දත්තයක්" ද නැතහොත් "තොරතුරක්" ද යන්න තෝරන්න.</p>
+                    </div>
+                    <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 self-start">
+                        ලකුණු: <span id="sorter-score">0</span> / 6
+                    </div>
+                </div>
+
+                <div id="sorter-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Activity 2: 10-Question Comprehensive MCQ Quiz -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-brand-200 shadow-md space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600"><i class="fa-solid fa-award mr-1"></i> ක්‍රියාකාරකම 2 (ප්‍රශ්න 10 බහුවරණ පරීක්ෂණය)</span>
+                        <h3 class="text-xl font-bold text-slate-900">1 වන ඒකකය - සමස්ත දැනුම ඇගයීම</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 border border-brand-200">
+                            ලකුණු: <span id="quiz-score">0</span> / 10
+                        </span>
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> නැවත අරඹන්න
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Questions Container -->
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Completion Badge / Result Summary -->
+                <div id="quiz-result-banner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 text-center space-y-3 shadow-lg">
+                    <div class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h4 class="text-2xl font-extrabold">සුබ පැතුම්! ඔබ පාඩම සාර්ථකව අවසන් කළා!</h4>
+                    <p id="quiz-final-message" class="text-sm text-emerald-50"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>10 ශ්‍රේණිය තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT) - 1 වන ඒකකය: තොරතුරු හා සන්නිවේදන තාක්ෂණය</p>
+            <p>ජාතික අධ්‍යාපන ආයතනයේ (NIE) විෂය නිර්දේශයට අනුකූලව සකස් කරන ලදී.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. MODULE NAVIGATION & PROGRESS TRACKING
+        // ---------------------------------------------------------------------
+        const visitedModules = new Set([0]);
+
+        function switchModule(index) {
+            // Hide all modules
+            document.querySelectorAll('.lesson-module').forEach(el => el.classList.add('hidden'));
+            // Show selected module
+            const target = document.getElementById(`module-${index}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update desktop tabs
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const mod = parseInt(btn.getAttribute('data-mod'));
+                if (mod === index) {
+                    btn.classList.remove('text-slate-600', 'hover:bg-white', 'hover:text-brand-600');
+                    btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.add('text-slate-600', 'hover:bg-white', 'hover:text-brand-600');
+                    btn.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                }
+            });
+
+            // Update mobile tabs
+            document.querySelectorAll('.mobile-tab').forEach(btn => {
+                const mod = parseInt(btn.getAttribute('data-mod'));
+                if (mod === index) {
+                    btn.classList.add('bg-brand-50', 'text-brand-700');
+                    btn.classList.remove('text-slate-700');
+                } else {
+                    btn.classList.remove('bg-brand-50', 'text-brand-700');
+                    btn.classList.add('text-slate-700');
+                }
+            });
+
+            // Track progress
+            visitedModules.add(index);
+            const progressPct = Math.round((visitedModules.size / 5) * 100);
+            document.getElementById('global-progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('global-progress-text').textContent = `${progressPct}%`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.toggle('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. DATA VS INFORMATION TRANSFORMER (MODULE 1)
+        // ---------------------------------------------------------------------
+        let currentDataset = 'marks';
+
+        const transformerData = {
+            marks: {
+                raw: 'සිංහල: 78 | ගණිතය: 90 | විද්‍යාව: 79 | ඉංග්‍රීසි: 80 | ICT: 95',
+                hint: 'මෙම තනි ලකුණු දෙස බැලීමෙන් ශිෂ්‍යයාගේ සමස්ත ස්ථානය හෝ සාමාන්‍යය එක්වරම කිව නොහැක.',
+                processed: `
+                    <div class="text-left space-y-1 text-xs sm:text-sm w-full">
+                        <div class="flex justify-between border-b border-emerald-200 pb-1">
+                            <span>මුළු ලකුණු (Total):</span> <strong>422 / 500</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-emerald-200 pb-1">
+                            <span>සාමාන්‍ය ලකුණු (Average):</span> <strong>84.4%</strong>
+                        </div>
+                        <div class="flex justify-between text-emerald-800 pt-0.5">
+                            <span>පන්තියේ ස්ථානය (Rank):</span> <strong>1 වන ස්ථානය (විශිෂ්ටයි)</strong>
+                        </div>
+                    </div>
+                `
+            },
+            nic: {
+                raw: 'ජාතික හැඳුනුම්පත් අංකය: 742771237V',
+                hint: 'මෙම අංක පෙළ දෙස බැලූ පමණින් පුද්ගලයාගේ උපන් වර්ෂය හෝ ස්ත්‍රී/පුරුෂ භාවය සෘජුව නොපෙනේ.',
+                processed: `
+                    <div class="text-left space-y-1 text-xs sm:text-sm w-full">
+                        <div class="flex justify-between border-b border-emerald-200 pb-1">
+                            <span>උපන් වර්ෂය (Birth Year):</span> <strong>1974 (මුල් ඉලක්කම් 2: 74)</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-emerald-200 pb-1">
+                            <span>දින ගණන (Day Count):</span> <strong>277 (500 ට අඩු නිසා පුරුෂ)</strong>
+                        </div>
+                        <div class="flex justify-between text-emerald-800 pt-0.5">
+                            <span>ඡන්ද බලය (Voting Status):</span> <strong>සුදුසුකම් ලබා ඇත (V)</strong>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function selectTransformerDataset(type) {
+            currentDataset = type;
+            document.getElementById('btn-ds-marks').className = type === 'marks'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition'
+                : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            document.getElementById('btn-ds-nic').className = type === 'nic'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition'
+                : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+
+            document.getElementById('raw-data-display').textContent = transformerData[type].raw;
+            document.getElementById('raw-data-hint').textContent = transformerData[type].hint;
+            document.getElementById('processed-info-display').innerHTML = '<span class="text-xs text-slate-400 italic">"සකස් කරන්න" බොත්තම ඔබා තොරතුරු ලබා ගන්න...</span>';
+            document.getElementById('processed-info-hint').classList.add('hidden');
+        }
+
+        function runDataTransformation() {
+            const icon = document.getElementById('transform-icon');
+            icon.classList.add('fa-spin');
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+                document.getElementById('processed-info-display').innerHTML = transformerData[currentDataset].processed;
+                document.getElementById('processed-info-hint').classList.remove('hidden');
+            }, 400);
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. IPO SIMULATOR (MODULE 1)
+        // ---------------------------------------------------------------------
+        const ipoSystems = {
+            atm: {
+                title: 'ස්වයංක්‍රීය ටෙලර් යන්ත්‍රය (ATM Machine)',
+                desc: 'බැංකු ගිණුමකින් මුදල් ලබා ගැනීමේ තොරතුරු පද්ධතිය',
+                input: 'ATM කාඩ්පත ඇතුළත් කිරීම, රහස් අංකය (PIN) සහ ලබා ගැනීමට අවශ්‍ය මුදල් ප්‍රමාණය ඇතුළත් කිරීම.',
+                process: 'PIN අංකය නිවැරදි දැයි පරීක්ෂා කිරීම සහ ගිණුමේ ප්‍රමාණවත් මුදල් ශේෂයක් ඇත්දැයි ගණනය කිරීම.',
+                output: 'මුදල් නෝට්ටු නිකුත් කිරීම, කුවිතාන්සිය (Receipt) මුද්‍රණය කිරීම සහ තිරයේ පණිවිඩ පෙන්වීම.',
+                storage: 'ආචයනය (Storage): ගනුදෙනුවෙන් පසු ගිණුමේ නව ශේෂය බැංකු මධ්‍යම දත්ත ගබඩාවේ සුරැකේ.'
+            },
+            fingerprint: {
+                title: 'ඇඟිලි සලකුණු පැමිණීමේ යන්ත්‍රය (Fingerprint Attendance Machine)',
+                desc: 'කාර්යාලයක සේවක පැමිණීම සටහන් කිරීමේ පද්ධතිය',
+                input: 'සේවකයාගේ ඇඟිලි සලකුණ (Fingerprint) ස්කෑනරය මත තැබීම.',
+                process: 'ඇඟිලි සලකුණ දත්ත ගබඩාවේ ඇති සේවක දත්ත සමඟ සැසඳීම සහ පැමිණි වේලාව ගණනය කිරීම.',
+                output: 'පැමිණීම සටහන් වූ බවට තිරයේ පෙන්වීම (Beep ශබ්දය) සහ මාසික පැමිණීමේ වාර්තා (Attendance Reports) ලබා දීම.',
+                storage: 'ආචයනය (Storage): සේවකයාගේ පැමිණි හා පිටවූ වේලාවන් දත්ත ගබඩාවේ තැන්පත් වේ.'
+            },
+            qr: {
+                title: 'QR කේත ස්කෑනරය (QR Code Scanner)',
+                desc: 'භාණ්ඩයක හෝ ලේඛනයක තොරතුරු ක්ෂණිකව ලබා ගැනීම',
+                input: 'ජංගම දුරකථනයේ කැමරාව මගින් QR කේතය (Quick Response Code) ස්කෑන් කිරීම.',
+                process: 'QR කේතයේ ඇති කළු-සුදු රටාව විකේතනය (Decode) කර අදාළ වෙබ් ලිපිනය හෝ දත්ත හඳුනා ගැනීම.',
+                output: 'අදාළ වෙබ් අඩවිය, භාණ්ඩයේ විස්තර හෝ ගෙවීම් තොරතුරු තිරය මත දර්ශනය වීම.',
+                storage: 'ආචයනය (Storage): ස්කෑන් කළ ඉතිහාසය (Scan History) දුරකථනයේ සුරැකිය හැක.'
+            },
+            market: {
+                title: 'වෙළඳපොළ භාණ්ඩ මිල විශ්ලේෂණ පද්ධතිය',
+                desc: 'දෛනික එළවළු හා පලතුරු මිල ගණන් විශ්ලේෂණය කිරීම',
+                input: 'දිවයිනේ විවිධ ආර්ථික මධ්‍යස්ථානවල දෛනික එළවළු මිල ගණන් ඇතුළත් කිරීම.',
+                process: 'වැඩිම මිල, අඩුම මිල, සාමාන්‍ය මිල ගණනය කිරීම සහ මිල උච්චාවචන ප්‍රස්ථාරගත කිරීම.',
+                output: 'පාරිභෝගිකයින්ට හා ගොවීන්ට තීරණ ගැනීම සඳහා මිල වාර්තා සහ ප්‍රස්ථාර ලබා දීම.',
+                storage: 'ආචයනය (Storage): පසුගිය මාසවල මිල දත්ත සංසන්දනය සඳහා ගබඩා කර තබා ගනී.'
+            }
+        };
+
+        function selectIPOSystem(sys) {
+            document.querySelectorAll('.ipo-tab').forEach(btn => {
+                btn.className = 'ipo-tab p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition';
+            });
+            const activeBtn = document.getElementById(`ipo-tab-${sys}`);
+            activeBtn.className = 'ipo-tab p-3 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-800 font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition';
+
+            const data = ipoSystems[sys];
+            document.getElementById('ipo-title').textContent = data.title;
+            document.getElementById('ipo-desc').textContent = data.desc;
+            document.getElementById('ipo-input-text').textContent = data.input;
+            document.getElementById('ipo-process-text').textContent = data.process;
+            document.getElementById('ipo-output-text').textContent = data.output;
+            document.getElementById('ipo-storage-text').innerHTML = `<strong>${data.storage.split(':')[0]}:</strong>${data.storage.split(':')[1]}`;
+
+            // Reset highlight borders
+            ['input', 'process', 'output'].forEach(stage => {
+                document.getElementById(`ipo-box-${stage}`).classList.remove('border-sky-400', 'border-amber-400', 'border-emerald-400', 'bg-slate-800/90');
+                document.getElementById(`ipo-box-${stage}`).classList.add('border-slate-700');
+            });
+        }
+
+        function simulateIPO() {
+            const boxIn = document.getElementById('ipo-box-input');
+            const boxProc = document.getElementById('ipo-box-process');
+            const boxOut = document.getElementById('ipo-box-output');
+            const gear = document.getElementById('ipo-gear-icon');
+
+            // Reset
+            boxIn.classList.remove('border-sky-400');
+            boxProc.classList.remove('border-amber-400');
+            boxOut.classList.remove('border-emerald-400');
+
+            // Step 1: Input
+            boxIn.classList.add('border-sky-400');
+            setTimeout(() => {
+                // Step 2: Process
+                boxProc.classList.add('border-amber-400');
+                gear.classList.add('fa-spin');
+            }, 450);
+
+            setTimeout(() => {
+                // Step 3: Output
+                gear.classList.remove('fa-spin');
+                boxOut.classList.add('border-emerald-400');
+            }, 1050);
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. ICT APPLICATIONS SECTOR EXPLORER (MODULE 2)
+        // ---------------------------------------------------------------------
+        const sectorData = {
+            egov: {
+                title: '1. ඉ-රාජ්‍ය (e-Government)',
+                subtitle: 'රජය විසින් පුරවැසියන්ට, ව්‍යාපාරවලට, රාජ්‍ය සේවකයින්ට සහ වෙනත් රාජ්‍ය ආයතනවලට ICT මගින් කාර්යක්ෂමව සේවා සැපයීම.',
+                badge: 'ශ්‍රී ලංකා රාජ්‍ය තොරතුරු කේන්ද්‍රය (1919 / www.gov.lk)',
+                cards: [
+                    {
+                        code: 'G2C (Government to Citizen)',
+                        heading: 'රජයෙන් පුරවැසියන්ට',
+                        desc: 'උප්පැන්න/විවාහ සහතික පිටපත් ලබා ගැනීම, විදුලි හා ජල බිල්පත් ගෙවීම, වාහන ආදායම් බලපත්‍ර අලුත් කිරීම, විභාග ප්‍රතිඵල බැලීම.'
+                    },
+                    {
+                        code: 'G2G (Government to Government)',
+                        heading: 'රජයෙන් වෙනත් රාජ්‍ය ආයතනවලට',
+                        desc: 'රාජ්‍ය ආයතන අතර තොරතුරු හුවමාරු කර ගැනීම (උදා: පුද්ගලයින් ලියාපදිංචි කිරීමේ දෙපාර්තමේන්තුව සහ ආගමන විගමන දෙපාර්තමේන්තුව අතර දත්ත හුවමාරුව).'
+                    },
+                    {
+                        code: 'G2B (Government to Business)',
+                        heading: 'රජයෙන් ව්‍යාපාරවලට',
+                        desc: 'ව්‍යාපාර ලියාපදිංචි කිරීම, බදු ගෙවීම් (e-Tax), ටෙන්ඩර් කැඳවීම් සහ ආනයන/අපනයන බලපත්‍ර ලබා දීම.'
+                    },
+                    {
+                        code: 'G2E (Government to Employee)',
+                        heading: 'රජයෙන් රාජ්‍ය සේවකයින්ට',
+                        desc: 'රාජ්‍ය සේවකයින්ගේ වැටුප් විස්තර, නිවාඩු අයදුම් කිරීම, චක්‍රලේඛ සහ ණය පහසුකම් තොරතුරු මාර්ගගතව ලබා දීම.'
+                    }
+                ]
+            },
+            edu: {
+                title: '2. අධ්‍යාපන ක්ෂේත්‍රය (Education Sector)',
+                subtitle: 'ඉගෙනුම් - ඉගැන්වීම් ක්‍රියාවලිය වඩාත් ආකර්ෂණීය හා ඵලදායී කිරීම සඳහා ICT යොදා ගැනීම.',
+                badge: 'e-Thaksalawa | SchoolNet | Nenasala | Vidumanpetha',
+                cards: [
+                    {
+                        code: 'In-Classroom Learning',
+                        heading: 'පන්ති කාමරය තුළ ඉගෙනීම',
+                        desc: 'බහුමාධ්‍ය ප්‍රක්ෂේපණ යන්ත්‍ර (Multimedia Projectors), සුහුරු පුවරු (Smart Boards) සහ අන්තර්ක්‍රියාකාරී ඉදිරිපත් කිරීම් භාවිතය.'
+                    },
+                    {
+                        code: 'Anytime, Anywhere Learning',
+                        heading: 'ඕනෑම තැනක සිට ඕනෑම වේලාවක ඉගෙනීම',
+                        desc: 'ශ්‍රී ලංකාවේ <strong>ඉ-තක්සලාව (e-Thaksalawa)</strong>, <strong>SchoolNet</strong>, <strong>නැණසල (Nenasala)</strong> සහ <strong>විදුමංපෙත</strong> වැනි අධ්‍යාපනික වෙබ් අඩවි මගින් ස්වයං අධ්‍යයනය.'
+                    },
+                    {
+                        code: 'LMS (Learning Management System)',
+                        heading: 'ඉගෙනුම් කළමනාකරණ පද්ධති',
+                        desc: 'පාසල් සහ විශ්වවිද්‍යාලවල පැවරුම් (Assignments) ලබා දීම, පරීක්ෂණ පැවැත්වීම සහ සිසුන්ගේ ප්‍රගතිය නිරීක්ෂණය කිරීම.'
+                    },
+                    {
+                        code: 'Online Distance Learning',
+                        heading: 'මාර්ගගත දුරස්ථ අධ්‍යාපනය',
+                        desc: 'වීඩියෝ සම්මන්ත්‍රණ (Video Conferencing) ඔස්සේ දේශීය හා විදේශීය විශ්වවිද්‍යාල පාඨමාලා හැදෑරීම.'
+                    }
+                ]
+            },
+            health: {
+                title: '3. සෞඛ්‍ය ක්ෂේත්‍රය (Health Sector)',
+                subtitle: 'රෝග විනිශ්චය කිරීමේ නවීන පරිගණකගත උපකරණ සහ දුරස්ථ වෛද්‍ය සේවා (Telemedicine).',
+                badge: 'CAT | MRI | ECG | EEG | Telemedicine',
+                cards: [
+                    {
+                        code: 'Diagnostic Machines',
+                        heading: 'පරිගණකගත රෝග විනිශ්චය යන්ත්‍ර',
+                        desc: '<strong>CAT (Computerized Axial Tomography)</strong> සහ <strong>MRI (Magnetic Resonance Imaging)</strong> යන්ත්‍ර මගින් ශරීරයේ අභ්‍යන්තර අවයවවල ත්‍රිමාණ (3D) රූප ලබා ගැනීම.'
+                    },
+                    {
+                        code: 'Heart & Brain Monitoring',
+                        heading: 'හෘද හා මොළයේ ක්‍රියාකාරිත්වය මැනීම',
+                        desc: '<strong>ECG (Electrocardiogram)</strong> මගින් හෘද ස්පන්දනය ද, <strong>Cardiac Screening</strong> මගින් හෘද ක්‍රියාකාරිත්වය ද, <strong>EEG (Electroencephalography)</strong> මගින් මොළයේ ක්‍රියාකාරිත්වය ද පරීක්ෂා කිරීම.'
+                    },
+                    {
+                        code: 'Home Health Devices',
+                        heading: 'නිවසේදී භාවිත කරන උපකරණ',
+                        desc: 'රුධිරයේ සීනි මට්ටම මනින යන්ත්‍ර (Blood Sugar Testing Machine) සහ රුධිර පීඩනය මනින යන්ත්‍ර (Blood Pressure Testing Machine).'
+                    },
+                    {
+                        code: 'Telemedicine (දුරස්ථ වෛද්‍ය සේවය)',
+                        heading: 'දුරස්ථ සායනික සත්කාර සහ සැත්කම්',
+                        desc: 'දුරස්ථ රෝගීන් පරීක්ෂා කිරීම (Remote Clinical Care), නිවසේ සිටින රෝගීන් අධීක්ෂණය (Home Monitoring), විශේෂඥ වෛද්‍ය උපදෙස් ලබා ගැනීම, දුරස්ථ ශල්‍යකර්ම (Telesurgery) සහ වෛද්‍ය පුහුණුව (Tele-training).'
+                    }
+                ]
+            },
+            agri: {
+                title: '4. කෘෂිකර්මාන්තය, සත්ත්ව පාලනය සහ ධීවර කර්මාන්තය',
+                subtitle: 'ස්වයංක්‍රීය පද්ධති, සංවේදක (Sensors) සහ රොබෝ තාක්ෂණය මගින් ඵලදායිතාව ඉහළ නැංවීම.',
+                badge: 'Smart Agriculture | RFID | Greenhouses | Fish Finders',
+                cards: [
+                    {
+                        code: 'Smart Agriculture (කෘෂිකර්මාන්තය)',
+                        desc: 'කාලගුණ මිනුම් යන්ත්‍ර (Weather Stations), ස්වයංක්‍රීය පළිබෝධ පාලනය, පසෙහි තෙතමනය මනින සංවේදක (Soil Moisture Sensors) සහ බිංදු ජල සම්පාදනය (Drip Irrigation).'
+                    },
+                    {
+                        code: 'Agri Robots & Greenhouses',
+                        heading: 'රොබෝ යන්ත්‍ර සහ හරිතාගාර',
+                        desc: 'වල් නෙලීමට, පැළ සිටුවීමට සහ අස්වැන්න නෙලීමට රොබෝ යන්ත්‍ර භාවිතය. හරිතාගාර (Greenhouses) තුළ උෂ්ණත්වය හා ආර්ද්‍රතාව පරිගණක මගින් පාලනය කිරීම.'
+                    },
+                    {
+                        code: 'Livestock Management (සත්ත්ව පාලනය)',
+                        heading: 'RFID සහ ස්වයංක්‍රීය කිරි දෙවීම',
+                        desc: 'ගවයන් හඳුනා ගැනීමට <strong>RFID (Radio Frequency Identification)</strong> ටැග් පැළඳවීම, ස්වයංක්‍රීය කිරි දෙවීමේ යන්ත්‍ර (Automated Milking) සහ ගොවිපළ ආරක්ෂාවට CCTV භාවිතය.'
+                    },
+                    {
+                        code: 'Fisheries Industry (ධීවර කර්මාන්තය)',
+                        heading: 'මත්ස්‍ය සංවේදක සහ සන්නිවේදනය',
+                        desc: 'මත්ස්‍යයන් බහුලව ගැවසෙන ස්ථාන හඳුනා ගැනීමට සංවේදක (Sensors / Fish Finders) භාවිතය සහ GPS මගින් ධීවර යාත්‍රා මග පෙන්වීම.'
+                    }
+                ]
+            },
+            business: {
+                title: '5. කර්මාන්ත සහ ව්‍යාපාර ක්ෂේත්‍රය (Industry & Business)',
+                subtitle: 'නිෂ්පාදන ක්‍රියාවලිය වේගවත් කිරීම සහ නවීන මූල්‍ය හා වාණිජ සේවා.',
+                badge: 'Industrial Robots | Video Conferencing | e-Banking | e-Commerce',
+                cards: [
+                    {
+                        code: 'Industrial Robots',
+                        heading: 'කාර්මික රොබෝ යන්ත්‍ර',
+                        desc: 'පැය 24 පුරාම (24/7) වෙහෙසකින් තොරව, ඉහළ නිරවද්‍යතාවකින් (Accuracy) සහ කාර්යක්ෂමතාවකින් (Efficiency) යුතුව භාණ්ඩ නිෂ්පාදනය හා ඇසුරුම් කිරීම.'
+                    },
+                    {
+                        code: 'Video Conferencing & HR',
+                        heading: 'වීඩියෝ සම්මන්ත්‍රණ සහ මානව සම්පත්',
+                        desc: 'විවිධ රටවල සිටින ව්‍යාපාරිකයින් සමඟ වීඩියෝ සම්මන්ත්‍රණ (Video Conferencing) පැවැත්වීම. ඇඟිලි සලකුණු (Fingerprint) සහ කාඩ්පත් කියවන (Card Readers) මගින් සේවක පැමිණීම කළමනාකරණය.'
+                    },
+                    {
+                        code: 'e-Banking (ඉ-බැංකුකරණය)',
+                        heading: 'නවීන බැංකු සේවා',
+                        desc: 'ATM යන්ත්‍ර, අන්තර්ජාල බැංකුකරණය (Internet Banking), ජංගම බැංකුකරණය (Mobile Banking) සහ ණයපත්/හරපත් (Credit/Debit Cards) භාවිතය.'
+                    },
+                    {
+                        code: 'Online Shopping (මාර්ගගත සාප්පු සවාරි)',
+                        heading: 'ඉ-වාණිජ්‍යය (e-Commerce)',
+                        desc: 'නිවසේ සිටම අන්තර්ජාලය ඔස්සේ භාණ්ඩ හා සේවා ඇණවුම් කිරීම සහ මාර්ගගතව මුදල් ගෙවීම.'
+                    }
+                ]
+            },
+            other: {
+                title: '6. ගමනාගමනය, ආරක්ෂාව, මාධ්‍ය සහ පරිසරය',
+                subtitle: 'රථවාහන පාලනය, ජාතික ආරක්ෂාව, ඩිජිටල් මාධ්‍ය සහ පරිසර සංරක්ෂණය සඳහා ICT.',
+                badge: 'Smart Traffic | Cyber Security | Interactive Media | GPS Tracking',
+                cards: [
+                    {
+                        code: 'Transport (ගමනාගමනය)',
+                        heading: 'සුහුරු රථවාහන පාලනය',
+                        desc: 'CCTV කැමරා මගින් රථවාහන නිරීක්ෂණය, ස්වයංක්‍රීය රථවාහන සංඥා පහන් (Automated Traffic Lights) සහ වාහන නැවැත්වීමේ ස්ථානවල ස්වයංක්‍රීය හැඳුනුම්පත් පද්ධති.'
+                    },
+                    {
+                        code: 'Defense (ආරක්ෂක ක්ෂේත්‍රය)',
+                        heading: 'සයිබර් ආරක්ෂාව සහ අනුහුරුකරණ',
+                        desc: 'සයිබර් ආරක්ෂණ පද්ධති (Cyber Security), නියමුවන් රහිත ගුවන් යානා (Drones) සහ හමුදා පුහුණුව සඳහා අතථ්‍ය යථාර්ථ අනුහුරුකරණ (VR Simulations).'
+                    },
+                    {
+                        code: 'Media & Entertainment',
+                        heading: 'ඩිජිටල් සහ අන්තර්ක්‍රියාකාරී මාධ්‍ය',
+                        desc: 'ත්‍රිමාණ සජීවීකරණ (3D Animation), ඩිජිටල් ශ්‍රව්‍ය/දෘශ්‍ය නිෂ්පාදන සහ අන්තර්ක්‍රියාකාරී මාධ්‍ය (Interactive Media).'
+                    },
+                    {
+                        code: 'Environment (පරිසරය)',
+                        heading: 'ආපදා පූර්ව අනතුරු ඇඟවීම් සහ GPS',
+                        desc: 'කාලගුණික විපර්යාස හා සුනාමි වැනි ආපදා පූර්ව අනතුරු ඇඟවීමේ පද්ධති (Early Warning Systems) සහ වන සතුන්ගේ (උදා: අලි ඇතුන්) ගමන් මග නිරීක්ෂණයට GPS කරපටි භාවිතය.'
+                    }
+                ]
+            }
+        };
+
+        function selectSector(sectorKey) {
+            document.querySelectorAll('.sector-btn').forEach(btn => {
+                const key = btn.getAttribute('data-sector');
+                if (key === sectorKey) {
+                    btn.className = 'sector-btn p-3 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-800 font-bold text-xs flex flex-col items-center gap-2 text-center transition shadow-sm';
+                } else {
+                    btn.className = 'sector-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-center transition';
+                }
+            });
+
+            const sec = sectorData[sectorKey];
+            const container = document.getElementById('sector-content-area');
+            container.innerHTML = `
+                <div class="space-y-5 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">${sec.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">${sec.subtitle}</p>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl bg-brand-100 text-brand-800 text-xs font-bold self-start">${sec.badge}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${sec.cards.map(c => `
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">${c.code}</span>
+                                ${c.heading ? `<h4 class="font-bold text-slate-800 text-base">${c.heading}</h4>` : ''}
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${c.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. HISTORICAL MILESTONES & 5 GENERATIONS (MODULE 3)
+        // ---------------------------------------------------------------------
+        const historicalMilestones = [
+            {
+                year: 'වසර 5000කට පෙර',
+                title: 'ඇබකසය (Abacus)',
+                inventor: 'පුරාණ චීනය / බැබිලෝනියාව',
+                icon: 'fa-calculator',
+                desc: 'මිනිසා විසින් ගණනය කිරීම් පහසු කර ගැනීම සඳහා නිර්මාණය කළ පළමු යාන්ත්‍රික ගණක උපකරණය ඇබකසයයි. එකතු කිරීම සහ අඩු කිරීම සඳහා භාවිත විය.'
+            },
+            {
+                year: '1642',
+                title: 'පැස්කලීන් (Pascaline / Adding Machine)',
+                inventor: 'බ්ලේස් පැස්කල් (Blaise Pascal)',
+                icon: 'fa-gears',
+                desc: 'ප්‍රංශ ජාතික ගණිතඥ බ්ලේස් පැස්කල් විසින් දැති රෝද (Gears) උපයෝගී කරගනිමින් සංඛ්‍යා එකතු කිරීම හා අඩු කිරීම සඳහා නිර්මාණය කළ යන්ත්‍රයයි.'
+            },
+            {
+                year: '1674',
+                title: 'ස්ටෙප් රෙකනර් (Step Reckoner)',
+                inventor: 'ගොට්ෆ්‍රීඩ් විල්හෙල්ම් වොන් ලයිබ්නිට්ස් (Gottfried Wilhelm Von Leibnitz)',
+                icon: 'fa-xmark',
+                desc: 'පැස්කල්ගේ යන්ත්‍රය වැඩිදියුණු කරමින් එකතු කිරීම, අඩු කිරීම මෙන්ම ගුණ කිරීම සහ බෙදීම ද සිදු කළ හැකි යන්ත්‍රය නිපදවීය.'
+            },
+            {
+                year: '1801',
+                title: 'සිදුරුපත් රෙදි විවීමේ යන්ත්‍රය (Punch Card Loom)',
+                inventor: 'ජෝසප් ජැකාඩ් (Joseph Jacquard)',
+                icon: 'fa-table-cells',
+                desc: 'සිදුරු කළ කාඩ්පත් (Punch Cards) භාවිතයෙන් රෙදි විවීමේ රටා ස්වයංක්‍රීයව පාලනය කළේය. පසුකාලීනව පරිගණකවලට දත්ත ආදානය කිරීමට මෙම සංකල්පය යොදා ගැනුණි.'
+            },
+            {
+                year: '1822 / 1833',
+                title: 'Difference Engine & Analytical Engine',
+                inventor: 'චාල්ස් බැබේජ් (Charles Babbage - පරිගණකයේ පියා)',
+                icon: 'fa-brain',
+                desc: 'නූතන පරිගණකයේ ආදාන, සැකසීම, මතකය සහ ප්‍රතිදාන යන මූලික සංකල්ප ඇතුළත් <strong>Analytical Engine</strong> නිර්මාණය කිරීම නිසා චාල්ස් බැබේජ් <strong>"පරිගණකයේ පියා" (Father of Computer)</strong> ලෙස හැඳින්වේ.'
+            },
+            {
+                year: '1842',
+                title: 'ලොව ප්‍රථම පරිගණක ක්‍රමලේඛකවරිය',
+                inventor: 'ඇඩා ඔගස්ටා ලව්ලේස් (Ada Augusta Lovelace)',
+                icon: 'fa-code',
+                desc: 'චාල්ස් බැබේජ්ගේ Analytical Engine යන්ත්‍රය සඳහා පළමු පරිගණක වැඩසටහන (Program) ලිවීම නිසා <strong>ලොව ප්‍රථම පරිගණක ක්‍රමලේඛකවරිය (First Computer Programmer)</strong> ලෙස සැලකේ.'
+            },
+            {
+                year: '1944',
+                title: 'MARK I (Automatic Sequence Controlled Calculator)',
+                inventor: 'හොවාර්ඩ් අයිකන් (Howard Aiken)',
+                icon: 'fa-server',
+                desc: 'හාර්වර්ඩ් විශ්වවිද්‍යාලයේ මහාචාර්ය හොවාර්ඩ් අයිකන් විසින් IBM සමාගමේ සහාය ඇතිව නිර්මාණය කළ ප්‍රථම විද්‍යුත් යාන්ත්‍රික (Electro-mechanical) පරිගණකයයි.'
+            },
+            {
+                year: 'වර්තමාන / අනාගත',
+                title: 'ක්වොන්ටම් තාක්ෂණය (Quantum Computing)',
+                inventor: 'නවීන පරිගණක විද්‍යාඥයින්',
+                icon: 'fa-atom',
+                desc: 'සාමාන්‍ය පරිගණකවල 0 හෝ 1 (Bit) වෙනුවට <strong>Qubit (Quantum Bit)</strong> භාවිත කරමින් අතිශය සංකීර්ණ ගණනය කිරීම් ක්ෂණිකව සිදු කරන නවීනතම තාක්ෂණයයි.'
+            }
+        ];
+
+        function initTimeline() {
+            const selector = document.getElementById('timeline-selector');
+            selector.innerHTML = historicalMilestones.map((m, idx) => `
+                <button onclick="selectMilestone(${idx})" id="ms-btn-${idx}" class="ms-btn shrink-0 px-4 py-2.5 rounded-xl border ${idx === 0 ? 'border-purple-600 bg-purple-600 text-white shadow' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-purple-50'} text-xs font-bold transition">
+                    ${m.year} - ${m.title.split('(')[0].trim()}
+                </button>
+            `).join('');
+            selectMilestone(0);
+        }
+
+        function selectMilestone(idx) {
+            document.querySelectorAll('.ms-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'ms-btn shrink-0 px-4 py-2.5 rounded-xl border border-purple-600 bg-purple-600 text-white shadow text-xs font-bold transition';
+                } else {
+                    btn.className = 'ms-btn shrink-0 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-purple-50 text-xs font-bold transition';
+                }
+            });
+
+            const m = historicalMilestones[idx];
+            document.getElementById('timeline-detail-card').innerHTML = `
+                <div class="w-16 h-16 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+                    <i class="fa-solid ${m.icon}"></i>
+                </div>
+                <div class="space-y-1.5 text-center md:text-left">
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-200 text-purple-900 text-xs font-bold">${m.year}</span>
+                        <span class="text-xs font-semibold text-purple-700"><i class="fa-solid fa-user-tie mr-1"></i>${m.inventor}</span>
+                    </div>
+                    <h4 class="text-lg sm:text-xl font-bold text-slate-900">${m.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${m.desc}</p>
+                </div>
+            `;
+        }
+
+        const generationsData = {
+            1: {
+                title: 'පළමු පරම්පරාව (First Generation: 1940 - 1956)',
+                tech: 'ප්‍රධාන තාක්ෂණය: රික්ත නළ (Vacuum Tubes)',
+                hardware: 'රික්ත නළ (Vacuum Tubes), ආදාන/ප්‍රතිදාන සඳහා සිදුරුපත් (Punch Cards), චුම්බක බෙර (Magnetic Drums).',
+                software: 'යන්ත්‍ර භාෂාව (Machine Language - 0 සහ 1) පමණක් භාවිත විය.',
+                chars: [
+                    'කාමරයක් තරම් ඉතා විශාල ප්‍රමාණයෙන් යුක්ත විය.',
+                    'අධික විදුලි බලයක් වැය වූ අතර අධික ලෙස තාපය නිපදවීය.',
+                    'නිතර නිතර රික්ත නළ දැවී යාම නිසා නඩත්තුව ඉතා අපහසු විය.'
+                ],
+                examples: 'ENIAC, EDVAC, EDSAC, UNIVAC, IBM 701',
+                meters: { size: 100, sizeLbl: 'කාමරයක් තරම් විශාලයි', heat: 100, heatLbl: 'ඉතා අධිකයි', speed: 12, speedLbl: 'ඉතා අඩුයි (Milliseconds)', cap: 10, capLbl: 'ඉතා අඩුයි' }
+            },
+            2: {
+                title: 'දෙවන පරම්පරාව (Second Generation: 1956 - 1963)',
+                tech: 'ප්‍රධාන තාක්ෂණය: ට්‍රාන්සිස්ටර (Transistors)',
+                hardware: 'ට්‍රාන්සිස්ටර (Transistors), චුම්බක පටි (Magnetic Tape) සහ චුම්බක තැටි (Magnetic Disk).',
+                software: 'එසෙම්බ්ලි භාෂාව (Assembly Language) සහ මුල් කාලීන උසස් මට්ටමේ භාෂා (FORTRAN, COBOL).',
+                chars: [
+                    'පළමු පරම්පරාවට සාපේක්ෂව ප්‍රමාණයෙන් කුඩා විය.',
+                    'විදුලි පරිභෝජනය සහ තාපය නිපදවීම අඩු විය.',
+                    'වේගය සහ විශ්වසනීයත්වය ඉහළ ගියේය.'
+                ],
+                examples: 'IBM 1620, IBM 7094, CDC 1604, UNIVAC 1108',
+                meters: { size: 75, sizeLbl: 'විශාලයි (කැබිනට් කිහිපයක්)', heat: 72, heatLbl: 'අධිකයි (AC අවශ්‍යයි)', speed: 32, speedLbl: 'අඩුයි (Microseconds)', cap: 30, capLbl: 'සාමාන්‍යයි' }
+            },
+            3: {
+                title: 'තෙවන පරම්පරාව (Third Generation: 1964 - 1975)',
+                tech: 'ප්‍රධාන තාක්ෂණය: සංගෘහිත පරිපථ (Integrated Circuits - IC)',
+                hardware: 'සිලිකන් චිප මත ට්‍රාන්සිස්ටර රාශියක් ඇතුළත් සංගෘහිත පරිපථ (IC), යතුරුපුවරුව (Keyboard) සහ මොනිටරය (Monitor).',
+                software: 'මෙහෙයුම් පද්ධති (Operating Systems) භාවිතය ඇරඹීම සහ උසස් මට්ටමේ පරිගණක භාෂා (Pascal, BASIC, C).',
+                chars: [
+                    'ප්‍රමාණයෙන් කුඩා වී මිල අඩු වීම නිසා ව්‍යාපාරවලට ලබා ගත හැකි විය.',
+                    'වේගය සහ කාර්යක්ෂමතාව සැලකිය යුතු ලෙස ඉහළ ගියේය.',
+                    'එකවර වැඩසටහන් කිහිපයක් ක්‍රියාත්මක කිරීමට හැකි විය.'
+                ],
+                examples: 'IBM-360 series, PDP-8, Honeywell-6000 series',
+                meters: { size: 50, sizeLbl: 'මධ්‍යම ප්‍රමාණයි', heat: 48, heatLbl: 'මධ්‍යමයි', speed: 55, speedLbl: 'වේගවත් (Nanoseconds)', cap: 55, capLbl: 'ඉහළයි' }
+            },
+            4: {
+                title: 'සිව්වන පරම්පරාව (Fourth Generation: 1975 - 1989)',
+                tech: 'ප්‍රධාන තාක්ෂණය: LSIC / VLSIC (ක්ෂුද්‍ර සකසනය - Microprocessor)',
+                hardware: 'LSIC (Large Scale IC) සහ VLSIC (Very Large Scale IC) මගින් නිපදවූ ක්ෂුද්‍ර සකසනය (Microprocessor), මූසිකය (Mouse), අර්ධ සන්නායක මතකය.',
+                software: 'GUI (Graphical User Interface) මෙහෙයුම් පද්ධති (Windows, Mac OS), UNIX සහ ජාලකරණය (Networking).',
+                chars: [
+                    'පුද්ගලික පරිගණක (Personal Computers - PC) බිහි විය.',
+                    'මේසයක් මත තැබිය හැකි තරමට කුඩා වී මිල ඉතා අඩු විය.',
+                    'අන්තර්ජාලය (Internet) සහ පරිගණක ජාල ව්‍යාප්ත විය.'
+                ],
+                examples: 'IBM PC, Apple Macintosh, STAR 1000',
+                meters: { size: 25, sizeLbl: 'කුඩායි (Desktop / Laptop)', heat: 25, heatLbl: 'අඩුයි', speed: 80, speedLbl: 'ඉතා වේගවත්', cap: 80, capLbl: 'ඉතා ඉහළයි' }
+            },
+            5: {
+                title: 'පස්වන පරම්පරාව (Fifth Generation: 1989 - වර්තමානය දක්වා)',
+                tech: 'ප්‍රධාන තාක්ෂණය: ULSI (Ultra Large Scale Integration) සහ කෘත්‍රිම බුද්ධිය (AI)',
+                hardware: 'ULSI තාක්ෂණය, බහු-මධ්‍ය සකසන (Multi-core Processors), සුපිරි පරිගණක, ස්මාර්ට් ජංගම උපාංග.',
+                software: 'කෘත්‍රිම බුද්ධිය (Artificial Intelligence - AI), කටහඬ හඳුනා ගැනීම (Voice Recognition), ස්වභාවික භාෂා සැකසීම (NLP).',
+                chars: [
+                    'මිනිස් බුද්ධියට සමානව සිතීමට හා තීරණ ගැනීමට හැකි AI පද්ධති.',
+                    'අතේ ගෙන යා හැකි ඉතා කුඩා උපාංග (Smartphones, Tablets) සහ අධිවේගී සුපිරි පරිගණක.',
+                    'ක්වොන්ටම් පරිගණක (Quantum Computing) පර්යේෂණ.'
+                ],
+                examples: 'AI Robots, IBM Watson, Supercomputers, Modern Laptops & Smartphones',
+                meters: { size: 12, sizeLbl: 'ඉතා කුඩායි (අතේ ගෙන යා හැක)', heat: 12, heatLbl: 'ඉතා අඩුයි', speed: 100, speedLbl: 'අතිශය වේගවත්', cap: 100, capLbl: 'අති විශාලයි (TB / Cloud)' }
+            }
+        };
+
+        function selectGeneration(gen) {
+            document.querySelectorAll('.gen-btn').forEach(btn => {
+                const g = parseInt(btn.getAttribute('data-gen'));
+                if (g === gen) {
+                    btn.className = 'gen-btn py-3 px-2 rounded-xl bg-brand-600 text-white font-bold text-xs sm:text-sm text-center shadow transition';
+                } else {
+                    btn.className = 'gen-btn py-3 px-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm text-center transition';
+                }
+            });
+
+            const d = generationsData[gen];
+            document.getElementById('gen-title').textContent = d.title;
+            document.getElementById('gen-tech-badge').textContent = d.tech;
+            document.getElementById('gen-hardware').textContent = d.hardware;
+            document.getElementById('gen-software').textContent = d.software;
+            document.getElementById('gen-chars').innerHTML = d.chars.map(c => `<li>${c}</li>`).join('');
+            document.getElementById('gen-examples').textContent = d.examples;
+
+            // Update Meters
+            document.getElementById('meter-size').style.width = `${d.meters.size}%`;
+            document.getElementById('meter-size-label').textContent = d.meters.sizeLbl;
+            document.getElementById('meter-heat').style.width = `${d.meters.heat}%`;
+            document.getElementById('meter-heat-label').textContent = d.meters.heatLbl;
+            document.getElementById('meter-speed').style.width = `${d.meters.speed}%`;
+            document.getElementById('meter-speed-label').textContent = d.meters.speedLbl;
+            document.getElementById('meter-cap').style.width = `${d.meters.cap}%`;
+            document.getElementById('meter-cap-label').textContent = d.meters.capLbl;
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. INTERACTIVE ASSESSMENT (MODULE 4)
+        // ---------------------------------------------------------------------
+        const sorterItems = [
+            { id: 1, text: '45, 78, 89, 62, 91 (විභාග ලකුණු ගොන්නක්)', type: 'data' },
+            { id: 2, text: '10-A පන්තියේ සිසුන්ගේ සාමාන්‍ය ලකුණු ප්‍රස්ථාරය', type: 'info' },
+            { id: 3, text: '2026 දෙසැම්බර් මාසයේ කොළඹ දිස්ත්‍රික්කයේ වර්ෂාපතන වාර්තාව', type: 'info' },
+            { id: 4, text: 'WP CAB - 4589 (වාහනයක ලියාපදිංචි අංකය පමණක්)', type: 'data' },
+            { id: 5, text: 'රෝගියෙකුගේ ECG වාර්තාව විශ්ලේෂණය කර වෛද්‍යවරයා ලබා දෙන නිගමනය', type: 'info' },
+            { id: 6, text: 'සුපිරි වෙළඳසැලක තීරු කේත කියවනයකින් (Barcode Reader) කියවන තනි කේතයක්', type: 'data' }
+        ];
+
+        let sorterAnswered = {};
+
+        function initSorterActivity() {
+            sorterAnswered = {};
+            document.getElementById('sorter-score').textContent = '0';
+            const grid = document.getElementById('sorter-items-grid');
+            grid.innerHTML = sorterItems.map(item => `
+                <div id="sorter-card-${item.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.id}. ${item.text}</p>
+                    <div class="flex items-center gap-2">
+                        <button onclick="checkSorter(${item.id}, 'data')" class="flex-1 py-2 px-3 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">
+                            දත්තයකි (Data)
+                        </button>
+                        <button onclick="checkSorter(${item.id}, 'info')" class="flex-1 py-2 px-3 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs transition">
+                            තොරතුරකි (Information)
+                        </button>
+                    </div>
+                    <div id="sorter-fb-${item.id}" class="text-xs font-bold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkSorter(id, choice) {
+            const item = sorterItems.find(i => i.id === id);
+            const fb = document.getElementById(`sorter-fb-${id}`);
+            const card = document.getElementById(`sorter-card-${id}`);
+
+            fb.classList.remove('hidden');
+            if (choice === item.type) {
+                fb.textContent = '✓ නිවැරදියි!';
+                fb.className = 'text-xs font-bold text-emerald-700';
+                card.classList.remove('border-rose-300', 'bg-rose-50/40');
+                card.classList.add('border-emerald-400', 'bg-emerald-50/40');
+                sorterAnswered[id] = true;
+            } else {
+                fb.textContent = '✗ වැරදියි. නැවත සිතා බලන්න!';
+                fb.className = 'text-xs font-bold text-rose-700';
+                card.classList.add('border-rose-300', 'bg-rose-50/40');
+            }
+
+            const score = Object.keys(sorterAnswered).length;
+            document.getElementById('sorter-score').textContent = score;
+        }
+
+        // 10 Comprehensive MCQs aligned with NIE Teacher's Guide
+        const quizQuestions = [
+            {
+                q: '1. සකස් නොකළ, සංවිධානය නොකළ කරුණු හෝ සංඛ්‍යා හැඳින්වෙන්නේ කුමන නමකින්ද?',
+                options: ['තොරතුරු (Information)', 'දත්ත (Data)', 'ප්‍රතිදාන (Output)', 'මෘදුකාංග (Software)'],
+                ans: 1,
+                exp: 'සකස් නොකළ, තනි තනිව ගත් විට නිශ්චිත අර්ථයක් ලබා නොදෙන කරුණු "දත්ත (Data)" ලෙස හැඳින්වේ.'
+            },
+            {
+                q: '2. පහත සඳහන් ඒවායින් ගුණාත්මක තොරතුරක (Quality Information) ලක්ෂණයක් නොවන්නේ කුමක්ද?',
+                options: ['අදාළ බව (Relevance)', 'කාලීන බව (Timeliness)', 'අසම්පූර්ණ බව (Incompleteness)', 'නිරවද්‍යතාව (Accuracy)'],
+                ans: 2,
+                exp: 'ගුණාත්මක තොරතුරක් "අංග සම්පූර්ණ (Complete)" විය යුතුය. අසම්පූර්ණ තොරතුරු මගින් වැරදි තීරණ ගැනීමට සිදු වේ.'
+            },
+            {
+                q: '3. රජය විසින් පුරවැසියන්ට මාර්ගගතව (Online) සේවා සැපයීම (උදා: වාහන ආදායම් බලපත්‍ර අලුත් කිරීම) අයත් වන්නේ කුමන ඉ-රාජ්‍ය සේවාවටද?',
+                options: ['G2B', 'G2C', 'G2G', 'G2E'],
+                ans: 1,
+                exp: 'G2C (Government to Citizen) යනු රජය විසින් පුරවැසියන්ට සෘජුවම සේවා සැපයීමයි.'
+            },
+            {
+                q: '4. ශරීරයේ අභ්‍යන්තර අවයවවල ත්‍රිමාණ (3D) රූප ලබා ගැනීම සඳහා සෞඛ්‍ය ක්ෂේත්‍රයේ භාවිත කරන පරිගණකගත යන්ත්‍ර මොනවාද?',
+                options: ['ECG සහ EEG', 'CAT සහ MRI', 'Blood Sugar සහ BP Machine', 'RFID සහ GPS'],
+                ans: 1,
+                exp: 'CAT (Computerized Axial Tomography) සහ MRI (Magnetic Resonance Imaging) යන්ත්‍ර මගින් අභ්‍යන්තර අවයවවල ත්‍රිමාණ රූප ලබා ගනී.'
+            },
+            {
+                q: '5. "පරිගණකයේ පියා" (Father of Computer) ලෙස හැඳින්වෙන්නේ කවුද?',
+                options: ['බ්ලේස් පැස්කල් (Blaise Pascal)', 'චාල්ස් බැබේජ් (Charles Babbage)', 'හොවාර්ඩ් අයිකන් (Howard Aiken)', 'ජෝසප් ජැකාඩ් (Joseph Jacquard)'],
+                ans: 1,
+                exp: 'Analytical Engine යන්ත්‍රය නිර්මාණය කිරීමෙන් නූතන පරිගණකයේ මූලික සංකල්ප ඉදිරිපත් කළ චාල්ස් බැබේජ් පරිගණකයේ පියා ලෙස හැඳින්වේ.'
+            },
+            {
+                q: '6. ලොව ප්‍රථම පරිගණක ක්‍රමලේඛකවරිය (First Computer Programmer) ලෙස සැලකෙන්නේ කවුද?',
+                options: ['ඇඩා ඔගස්ටා ලව්ලේස් (Ada Augusta Lovelace)', 'මාරි කියුරි (Marie Curie)', 'ග්‍රේස් හොපර් (Grace Hopper)', 'ලේඩි බයිරන්'],
+                ans: 0,
+                exp: 'Analytical Engine සඳහා පළමු පරිගණක වැඩසටහන (Program) ලිවීම නිසා ඇඩා ඔගස්ටා ලව්ලේස් ලොව ප්‍රථම පරිගණක ක්‍රමලේඛකවරිය ලෙස සැලකේ.'
+            },
+            {
+                q: '7. පළමු පරම්පරාවේ (1st Generation) පරිගණකවල භාවිත වූ ප්‍රධාන තාක්ෂණය කුමක්ද?',
+                options: ['ට්‍රාන්සිස්ටර (Transistors)', 'සංගෘහිත පරිපථ (IC)', 'රික්ත නළ (Vacuum Tubes)', 'ක්ෂුද්‍ර සකසනය (Microprocessor)'],
+                ans: 2,
+                exp: '1940 - 1956 පළමු පරම්පරාවේ පරිගණකවල ප්‍රධාන ඉලෙක්ට්‍රොනික උපාංගය ලෙස රික්ත නළ (Vacuum Tubes) භාවිත විය.'
+            },
+            {
+                q: '8. ක්ෂුද්‍ර සකසනය (Microprocessor) සහ පුද්ගලික පරිගණක (PC) බිහි වූයේ කුමන පරිගණක පරම්පරාවේදීද?',
+                options: ['දෙවන පරම්පරාව', 'තෙවන පරම්පරාව', 'සිව්වන පරම්පරාව', 'පස්වන පරම්පරාව'],
+                ans: 2,
+                exp: 'LSIC සහ VLSIC තාක්ෂණය ඔස්සේ ක්ෂුද්‍ර සකසනය (Microprocessor) සහ පුද්ගලික පරිගණක (PC) බිහි වූයේ සිව්වන පරම්පරාවේදීය.'
+            },
+            {
+                q: '9. කෘත්‍රිම බුද්ධිය (Artificial Intelligence - AI) සහ ULSI තාක්ෂණය භාවිත වන්නේ කුමන පරම්පරාවේද?',
+                options: ['තෙවන පරම්පරාව', 'සිව්වන පරම්පරාව', 'පස්වන පරම්පරාව', 'දෙවන පරම්පරාව'],
+                ans: 2,
+                exp: 'ULSI (Ultra Large Scale Integration) සහ කෘත්‍රිම බුද්ධිය (AI) 5 වන පරම්පරාවේ ප්‍රධාන ලක්ෂණයකි.'
+            },
+            {
+                q: '10. සත්ත්ව පාලනයේදී ගවයන් හඳුනා ගැනීම සඳහා ඔවුන්ගේ කනෙහි පළඳවන ඉලෙක්ට්‍රොනික ටැග් හැඳින්වෙන්නේ කුමන නමකින්ද?',
+                options: ['MRI', 'RFID (Radio Frequency Identification)', 'ECG', 'ATM'],
+                ans: 1,
+                exp: 'සත්ත්ව පාලනයේදී සතුන් හඳුනා ගැනීම සහ දත්ත රැස් කිරීම සඳහා RFID ටැග් භාවිත කරයි.'
+            }
+        ];
+
+        let userQuizAnswers = {};
+
+        function initQuiz() {
+            userQuizAnswers = {};
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-result-banner').classList.add('hidden');
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div id="q-block-${qIdx}" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="answerQuiz(${qIdx}, ${oIdx})" id="q-${qIdx}-opt-${oIdx}" class="q-opt-${qIdx} text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-brand-50 hover:border-brand-300 text-xs sm:text-sm font-medium text-slate-700 transition">
+                                <span class="font-bold mr-1.5">${['A.', 'B.', 'C.', 'D.'][oIdx]}</span> ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (userQuizAnswers[qIdx] !== undefined) return; // Prevent re-answering
+            userQuizAnswers[qIdx] = oIdx;
+
+            const qData = quizQuestions[qIdx];
+            const isCorrect = oIdx === qData.ans;
+
+            // Style buttons
+            document.querySelectorAll(`.q-opt-${qIdx}`).forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-brand-50', 'hover:border-brand-300');
+                if (idx === qData.ans) {
+                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                } else if (idx === oIdx && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Show explanation
+            const expBox = document.getElementById(`q-exp-${qIdx}`);
+            expBox.classList.remove('hidden');
+            if (isCorrect) {
+                expBox.className = 'p-3 rounded-xl text-xs leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200';
+                expBox.innerHTML = `<strong>✓ නිවැරදියි!</strong> ${qData.exp}`;
+            } else {
+                expBox.className = 'p-3 rounded-xl text-xs leading-relaxed bg-rose-50 text-rose-800 border border-rose-200';
+                expBox.innerHTML = `<strong>✗ වැරදියි.</strong> ${qData.exp}`;
+            }
+
+            // Calculate score
+            let score = 0;
+            Object.keys(userQuizAnswers).forEach(k => {
+                if (userQuizAnswers[k] === quizQuestions[k].ans) score++;
+            });
+            document.getElementById('quiz-score').textContent = score;
+
+            // Check if all 10 answered
+            if (Object.keys(userQuizAnswers).length === quizQuestions.length) {
+                const banner = document.getElementById('quiz-result-banner');
+                banner.classList.remove('hidden');
+                document.getElementById('quiz-final-message').textContent = `ඔබ ප්‍රශ්න 10 න් ${score} කට නිවැරදි පිළිතුරු ලබා දී ඇත. (${score * 10}%)`;
+            }
+        }
+
+        function resetQuiz() {
+            initQuiz();
+        }
+
+        // ---------------------------------------------------------------------
+        // INITIALIZE ALL INTERACTIVE COMPONENTS ON PAGE LOAD
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            selectTransformerDataset('marks');
+            selectIPOSystem('atm');
+            selectSector('egov');
+            initTimeline();
+            selectGeneration(1);
+            initSorterActivity();
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
